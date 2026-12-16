@@ -137,17 +137,17 @@ import { resumePdf, cvPdf } from '../data/documents';
         />
         <SkillCategory
           title="Robotics"
-          skills={["ROS", "Isaac Sim/Lab", "Gazebo", "SLAM", "Admittance/Impedance Control", "Occupancy Mapping", "Motion Planning"]}
+          skills={["ROS / ROS 2", "MuJoCo", "Gazebo", "Isaac Sim/Lab", "SLAM", "Admittance/Impedance Control", "Occupancy Mapping", "Motion Planning"]}
           accent="var(--color-accent-coral)"
         />
         <SkillCategory
           title="Machine Learning"
-          skills={["PyTorch", "TensorFlow", "YOLO", "scikit-learn", "MLFlow", "Optuna", "Reinforcement Learning"]}
+          skills={["PyTorch", "JAX/Brax", "TensorFlow", "ONNX", "TensorRT", "YOLO", "scikit-learn", "MLflow", "Optuna", "Reinforcement Learning"]}
           accent="var(--color-accent-yellow)"
         />
         <SkillCategory
           title="Computer Vision"
-          skills={["OpenCV", "Point Cloud Processing", "OpenGL"]}
+          skills={["OpenCV", "Object Detection & Tracking", "Segmentation", "OCR", "Point Cloud Processing", "OpenGL"]}
           accent="var(--color-accent-blue)"
         />
         <SkillCategory
@@ -157,7 +157,7 @@ import { resumePdf, cvPdf } from '../data/documents';
         />
         <SkillCategory
           title="Developer Tools"
-          skills={["Git", "Conda", "Linux", "VS Code", "Simulink", "SLURM", "Firebase", "Flutter"]}
+          skills={["Git", "Conda", "Linux", "VS Code", "Simulink", "SolidWorks", "SLURM", "Claude Code", "Firebase", "Flutter"]}
           accent="var(--color-accent-yellow)"
         />
       </div>
@@ -173,14 +173,17 @@ import { resumePdf, cvPdf } from '../data/documents';
 
       <div class="max-w-3xl">
         <TimelineEntry
-          title="Member of Technical Staff"
+          title="Member of Technical Staff (Robotics & Computer Vision)"
           subtitle="Sandia National Laboratories"
           date="Aug. 2026 — Present"
           location="Albuquerque, NM"
           accent="var(--color-accent-blue)"
           items={[
-            "Own computer vision (detection, tracking, localization) for robotic automated-assembly systems, and support vision work across other robotics and AI research projects.",
-            "Contribute to funded research in AI-driven robotic assembly, adversarial ML, and RL-based quadrotor control.",
+            "Own computer vision for robotic automated assembly: multi-camera segmentation, tracking, and OCR of small objects (C++, OpenCV, ROS 2, NATS).",
+            "Build the Gazebo simulation of a dual-arm robot driven by a tool-calling LLM agent (ROS 2): arm control, simulated cameras, and PSYONIC Ability Hands; helped port the perception pipeline.",
+            "Train deep reinforcement learning policies for quadrotor tracking, hovering, and intercept in MuJoCo (PyTorch, JAX/Brax); substantially extended the team's fast NumPy simulator.",
+            "Extend a black-box evaluation pipeline for vision models with new synthetic data generation, experiments, and metrics, including sensitivity to adversarial patterns; write model-comparison reports.",
+            "Secured $15K in internal funding to lead a time-series forecasting project using the TimesFM foundation model.",
           ]}
         />
         <TimelineEntry
@@ -190,10 +193,9 @@ import { resumePdf, cvPdf } from '../data/documents';
           location="Albuquerque, NM"
           accent="var(--color-accent-coral)"
           items={[
-            "Designed an outdoor reliability benchmark for camera-based hand-sign recognition on a quadruped robot.",
-            "Developed and trained a physics-informed neural network that rapidly identifies the linear and rotational constraints on an object's motion for robotic manipulation, with under 1° of error on three real mechanisms.",
-            "Developed an end-to-end, multi-behavior reinforcement learning policy for quadrotor control.",
-            "Developed a computer vision pipeline to track small objects across multiple video feeds simultaneously.",
+            "Built an outdoor hand-sign recognition benchmark on a quadruped robot (ROS 2, PyTorch, YOLO); showed distance matters more than viewing angle, and large pretrained models don't reliably beat task-specific ones.",
+            "Developed a physics-informed neural network (PyTorch) that rapidly identifies the linear and rotational constraints on an object's motion for robotic manipulation, with under 1° of error on three real mechanisms.",
+            "Developed a computer vision pipeline that tracks small objects across multiple video feeds simultaneously and reads them with OCR (OpenCV, ROS 2, C++).",
           ]}
         />
         <TimelineEntry
@@ -203,9 +205,9 @@ import { resumePdf, cvPdf } from '../data/documents';
           location="Albuquerque, NM"
           accent="var(--color-accent-yellow-ink)"
           items={[
-            "Designed, built, and wrote the full software stack for two mobile manipulators; developed dynamic admittance control and optimal coordinated planning for autonomous cooperative transport.",
+            "Built two mobile manipulators and their ROS 2 stack (C++, Python); developed dynamic admittance control and coordinated planning for grasp-free transport, beating static-admittance and position baselines in hardware.",
             "Development spanned mechanical prototyping and assembly, manipulator integration, SLAM-based localization, and pose-estimation pipelines.",
-            "Led two undergraduate researchers: set the project roadmap, assigned tasks, and delivered milestones to advisors.",
+            "Led two undergraduate researchers (roadmap, tasks, milestones), both co-authors on the resulting paper.",
           ]}
         />
         <TimelineEntry
@@ -216,7 +218,7 @@ import { resumePdf, cvPdf } from '../data/documents';
           accent="var(--color-accent-blue)"
           items={[
             "Implemented low-level PID control for skid-steer mobile robots using MATLAB, Arduino, and Raspberry Pi, integrated with ROS.",
-            "Developed a real-time RGBD-based detection, segmentation, and localization ROS package with custom YOLO models, OpenCV, and CUDA acceleration, running faster than the camera's 30 Hz frame rate on a single GPU.",
+            "Developed a novel RGBD-based detection, segmentation, and localization ROS package in C++ with custom CUDA kernels, custom YOLO models trained on curated datasets, OpenCV filters, and custom ROS messaging, estimating object centroids faster than the camera's 30 Hz frame rate on a single GPU; it supported two papers.",
           ]}
         />
       </div>

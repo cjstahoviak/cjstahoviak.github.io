@@ -142,9 +142,10 @@ export const skills: { title: string; skills: string[] }[] = [
   {
     title: 'ロボティクス',
     skills: [
-      'ROS',
-      'Isaac Sim/Lab',
+      'ROS / ROS 2',
+      'MuJoCo',
       'Gazebo',
+      'Isaac Sim/Lab',
       'SLAM',
       'アドミッタンス/インピーダンス制御',
       '占有格子地図',
@@ -153,11 +154,22 @@ export const skills: { title: string; skills: string[] }[] = [
   },
   {
     title: '機械学習',
-    skills: ['PyTorch', 'TensorFlow', 'YOLO', 'scikit-learn', 'MLFlow', 'Optuna', '強化学習'],
+    skills: [
+      'PyTorch',
+      'JAX/Brax',
+      'TensorFlow',
+      'ONNX',
+      'TensorRT',
+      'YOLO',
+      'scikit-learn',
+      'MLflow',
+      'Optuna',
+      '強化学習',
+    ],
   },
   {
     title: 'コンピュータビジョン',
-    skills: ['OpenCV', '点群処理', 'OpenGL'],
+    skills: ['OpenCV', '物体検出・追跡', 'セグメンテーション', 'OCR', '点群処理', 'OpenGL'],
   },
   {
     title: 'ハードウェア',
@@ -171,7 +183,18 @@ export const skills: { title: string; skills: string[] }[] = [
   },
   {
     title: '開発ツール',
-    skills: ['Git', 'Conda', 'Linux', 'VS Code', 'Simulink', 'SLURM', 'Firebase', 'Flutter'],
+    skills: [
+      'Git',
+      'Conda',
+      'Linux',
+      'VS Code',
+      'Simulink',
+      'SolidWorks',
+      'SLURM',
+      'Claude Code',
+      'Firebase',
+      'Flutter',
+    ],
   },
 ];
 
