@@ -192,6 +192,7 @@ export const skills: { title: string; skills: string[] }[] = [
       'SolidWorks',
       'SLURM',
       'Claude Code',
+      'AIエージェントの協調',
       'Firebase',
       'Flutter',
     ],
