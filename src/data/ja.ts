@@ -233,8 +233,8 @@ export const projects: JaProject[] = [
     title: '強化学習によるクアッドロータ制御',
     year: 2026,
     description:
-      '深層強化学習を用い、単一の方策で多様な飛行挙動を実現するクアッドロータのエンドツーエンド制御。NVIDIA Isaac のシミュレーション環境で学習し、実機への転移に取り組んでいます。',
-    skillTags: ['強化学習', 'PyTorch', 'Isaac Sim', 'CUDA'],
+      '追従・ホバリング・迎撃の各挙動について、個別の方策を深層強化学習で学習するクアッドロータ制御。MuJoCo 上で PyTorch と JAX/Brax を用いて学習し、高速な NumPy シミュレータの拡張も行いました。',
+    skillTags: ['強化学習', 'PyTorch', 'JAX/Brax', 'MuJoCo'],
   },
   {
     title: '議会法案要約ツール',

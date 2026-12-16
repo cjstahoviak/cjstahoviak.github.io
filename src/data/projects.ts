@@ -28,11 +28,11 @@ const entries: Project[] = [
     title: "RL Quadrotor Control",
     year: 2026,
     description:
-      "End-to-end multi-behavior policy for quadrotor control using modern deep reinforcement learning techniques. Trained in NVIDIA Isaac simulation environments with sim-to-real transfer capabilities, enabling complex autonomous flight behaviors from a single learned policy.",
-    skillTags: ["Reinforcement Learning", "PyTorch", "Isaac Sim", "CUDA"],
+      "Deep reinforcement learning for quadrotor control, with separate policies for tracking, hovering, and intercept. Trained in MuJoCo with PyTorch and JAX/Brax, plus a fast NumPy simulator extended for rapid iteration.",
+    skillTags: ["Reinforcement Learning", "PyTorch", "JAX/Brax", "MuJoCo"],
     featured: {
       description:
-        "End-to-end multi-behavior policy for quadrotor control using modern deep reinforcement learning techniques.",
+        "Deep reinforcement learning policies for quadrotor tracking, hovering, and intercept, trained in MuJoCo.",
     },
   },
   {
