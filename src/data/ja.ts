@@ -215,6 +215,7 @@ export const skills: { title: string; skills: string[] }[] = [
       'Conda',
       'Podman',
       'CMake',
+      'CI/CD パイプライン',
       'GitHub Actions',
       'Linux',
       'VS Code',
