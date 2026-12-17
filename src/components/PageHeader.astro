@@ -1,0 +1,27 @@
+---
+// The top of every page: a very large title on the left and, optionally,
+// something set against it on the right (an intro line, or photos via the
+// default slot).
+interface Props {
+  title: string;
+  /** Short intro shown to the right of the title. */
+  lede?: string;
+}
+
+const { title, lede } = Astro.props;
+---
+
+<header
+  class="flex flex-wrap items-end justify-between gap-x-12 gap-y-6 pt-18
+    pb-12"
+>
+  <h1 class="display">
+    <slot name="title">{title}</slot>
+  </h1>
+  {
+    lede && (
+      <p class="flex-[0_1_26.25rem] text-[1.0625rem] text-muted">{lede}</p>
+    )
+  }
+  <slot />
+</header>

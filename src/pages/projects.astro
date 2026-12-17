@@ -1,39 +1,33 @@
 ---
+// Projects list. Layout only: the data lives in src/data/projects.ts.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import TimelineItem from '../components/TimelineItem.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ProjectEntry from '../components/ProjectEntry.astro';
 import { projects } from '../data/projects';
 ---
 
-<BaseLayout title="Projects — Calvin Stahoviak" description="Research and engineering projects by Calvin Stahoviak.">
-  <section class="max-w-6xl mx-auto px-6 pt-28 pb-20">
-    <!-- Page header -->
-    <div class="mb-16">
-      <h1 class="text-4xl md:text-5xl font-mono font-bold tracking-tight mb-4" style={`color: var(--color-text)`}>
-        Projects
-      </h1>
-      <p class="text-base max-w-xl" style={`color: var(--color-text-secondary)`}>
-        A selection of research and engineering work spanning robotics, machine learning, computer vision, and software development.
-      </p>
-      <div class="h-1 w-16 rounded mt-4" style={`background: var(--color-accent-blue)`}></div>
-    </div>
+<BaseLayout
+  title="Projects — Calvin Stahoviak"
+  description="Research and engineering projects by Calvin Stahoviak."
+>
+  <div class="shell pb-10">
+    <PageHeader
+      title="Projects"
+      lede="A selection of research and engineering work spanning robotics, machine learning, computer vision, and software development."
+    />
 
-    <!-- Projects timeline (data lives in src/data/projects.ts).
-         Single column rather than the previous two-up grid: the timeline rail
-         reads as one vertical sequence, which a two-column grid cannot express. -->
-    <div class="max-w-3xl">
-      {projects.map((project, i) => (
-        <TimelineItem index={i} total={projects.length}>
-          <ProjectCard
-            title={project.title}
-            description={project.description}
-            year={project.year}
-            link={project.link}
-            demo={project.demo}
-            type="project"
-          />
-        </TimelineItem>
-      ))}
-    </div>
-  </section>
+    {
+      projects.map((project, i) => (
+        <ProjectEntry
+          index={i + 1}
+          title={project.title}
+          description={project.description}
+          year={project.year}
+          skillTags={project.skillTags}
+          link={project.link}
+          demo={project.demo}
+        />
+      ))
+    }
+  </div>
 </BaseLayout>

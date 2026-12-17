@@ -1,25 +1,26 @@
 ---
+// A labelled group of skills, set as a comma-separated line of text rather
+// than a row of tag chips.
 interface Props {
   title: string;
   skills: string[];
-  accent?: string;
 }
 
-const { title, skills, accent = 'var(--color-accent-blue)' } = Astro.props;
+const { title, skills } = Astro.props;
 ---
 
-<div>
-  <h4 class="font-mono text-xs font-semibold tracking-widest uppercase mb-3" style={`color: ${accent}`}>
-    {title}
-  </h4>
-  <div class="flex flex-wrap gap-2">
-    {skills.map((skill) => (
-      <span
-        class="px-2.5 py-1 text-sm rounded font-mono"
-        style={`background: var(--color-surface); border: 1px solid var(--color-border); color: var(--color-text-secondary)`}
-      >
-        {skill}
-      </span>
-    ))}
-  </div>
+<div class="border-t border-ink pt-3">
+  <h3 class="label mb-2 text-muted">{title}</h3>
+  <ul class="leading-[1.7]">
+    {skills.map((skill) => <li>{skill}</li>)}
+  </ul>
 </div>
+
+<style>
+  li {
+    display: inline;
+  }
+  li:not(:last-child)::after {
+    content: ', ';
+  }
+</style>

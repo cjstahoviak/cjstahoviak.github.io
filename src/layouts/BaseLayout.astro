@@ -1,8 +1,6 @@
 ---
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
-import TextScrambler from '../components/TextScrambler.astro';
-import SplashScreen from '../components/SplashScreen.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -23,7 +21,7 @@ const jaURL = new URL('/ja', Astro.site);
 ---
 
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -55,11 +53,12 @@ const jaURL = new URL('/ja', Astro.site);
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
-    <!-- Fonts -->
+    <!-- Fonts: Space Grotesk for headings, Inter for text, JetBrains Mono
+         for code blocks only. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400&display=swap"
       rel="stylesheet"
     />
     <!--
@@ -75,24 +74,23 @@ const jaURL = new URL('/ja', Astro.site);
 
     <title>{title}</title>
 
-    <!-- Theme initialization (prevent flash) -->
+    <!-- Theme initialization. Light is the default; this runs before first
+         paint so a saved dark preference never flashes light. -->
     <script is:inline>
-      (function() {
-        const theme = localStorage.getItem('theme');
-        if (theme === 'light') {
-          document.documentElement.classList.remove('dark');
-          document.documentElement.classList.add('light');
-        }
+      (function () {
+        try {
+          if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
       })();
     </script>
   </head>
   <body class="min-h-screen flex flex-col">
-    <SplashScreen />
     <Navigation />
     <main class="flex-1">
       <slot />
     </main>
     <Footer />
-    <TextScrambler />
   </body>
 </html>

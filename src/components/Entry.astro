@@ -1,0 +1,106 @@
+---
+// A full list entry: a large numeral and a year in the left rail, then the
+// title, body, tags and links. Used by the projects, publications and blog
+// lists.
+//
+// `stacked` drops the rail and sets the numeral and year above the title
+// instead, with a hairline rather than a heavy rule. Use it when the entry
+// already sits inside a <Section>, which has a rail of its own (/ja).
+interface EntryLink {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  title: string;
+  /** Two-digit position, e.g. "01". Omit for unnumbered lists (the blog). */
+  number?: string;
+  /** Year or date. */
+  aside?: string | number;
+  /** Makes the title itself a link (blog posts). */
+  href?: string;
+  tags?: string[];
+  /** Outbound links, rendered under the body with an arrow. */
+  links?: EntryLink[];
+  stacked?: boolean;
+  /** Heading level of the title: 2 on list pages, 3 inside a <Section>. */
+  level?: 2 | 3;
+}
+
+const {
+  title,
+  number,
+  aside,
+  href,
+  tags,
+  links,
+  stacked = false,
+  level = 2,
+} = Astro.props;
+
+const Heading = level === 3 ? 'h3' : 'h2';
+const isExternal = (url: string) => url.startsWith('http');
+---
+
+<article
+  class:list={[
+    stacked
+      ? 'mb-7 flex flex-col gap-3 border-b border-line pb-7'
+      : 'rail border-t-2 border-ink pt-7 pb-12',
+  ]}
+>
+  {
+    (number || aside) && (
+      <div class:list={['flex items-baseline gap-4', !stacked && 'rail-label']}>
+        {number && <span class="numeral">{number}</span>}
+        {aside && <span class="meta">{aside}</span>}
+      </div>
+    )
+  }
+
+  <div class:list={['flex flex-col gap-3', !stacked && 'rail-body']}>
+    <Heading class="title-lg">
+      {
+        href ? (
+          <a href={href} class="no-underline hover:underline">
+            {title}
+          </a>
+        ) : (
+          title
+        )
+      }
+    </Heading>
+
+    {
+      Astro.slots.has('default') && (
+        <div class="flex max-w-[43.75rem] flex-col gap-2 text-[1.0625rem]">
+          <slot />
+        </div>
+      )
+    }
+
+    {
+      tags && tags.length > 0 && (
+        <p class="label text-muted">{tags.join(' · ')}</p>
+      )
+    }
+
+    {
+      links && links.length > 0 && (
+        <div class="flex flex-wrap gap-x-7">
+          {links.map((link) => (
+            <a
+              href={link.href}
+              class="action"
+              {...(isExternal(link.href)
+                ? { target: '_blank', rel: 'noopener noreferrer' }
+                : {})}
+            >
+              {link.label} {isExternal(link.href) ? '↗' : '→'}
+            </a>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</article>

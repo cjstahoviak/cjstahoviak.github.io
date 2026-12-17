@@ -1,0 +1,20 @@
+---
+// A grid of labelled facts, each under its own thin rule: four columns on
+// wide screens, two on narrow ones.
+interface Props {
+  items: { label: string; value: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<dl class="grid grid-cols-2 gap-x-6 gap-y-7 md:grid-cols-4 md:gap-x-8">
+  {
+    items.map(({ label, value }) => (
+      <div class="flex flex-col gap-1.5 border-t border-ink pt-3">
+        <dt class="label text-xs text-muted">{label}</dt>
+        <dd class="text-[1.0625rem] leading-[1.4] font-medium">{value}</dd>
+      </div>
+    ))
+  }
+</dl>

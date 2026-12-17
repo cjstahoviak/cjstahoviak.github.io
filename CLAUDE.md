@@ -9,129 +9,118 @@ Personal portfolio and blog for Calvin Stahoviak — roboticist and computer sci
 - **Framework:** Astro 5 (static site generation, zero JS by default)
 - **Styling:** Tailwind CSS v4 (via `@tailwindcss/vite` plugin — no `tailwind.config` file, all theming lives in `src/styles/global.css` using `@theme` directives)
 - **Language:** TypeScript throughout
-- **Content:** Astro content collections with glob loader for blog posts (Markdown in `src/content/blog/`)
-- **Deployment:** GitHub Actions → GitHub Pages (`.github/workflows/deploy.yml`)
-- **Fonts:** Google Fonts (Inter + JetBrains Mono), loaded via `<link>` in BaseLayout
+- **Content:** typed data files in `src/data/` for everything except the blog, which is an Astro content collection (Markdown in `src/content/blog/`)
+- **Deployment:** GitHub Actions → GitHub Pages (`.github/workflows/deploy.yml`), on push to `main` only
+- **Fonts:** Google Fonts (Space Grotesk + Inter, JetBrains Mono for code), loaded via `<link>` in BaseLayout
 
 ### Key architectural decisions
 
-- **No JS frameworks.** All interactivity (theme toggle, typing effect, mobile nav) is vanilla JS in `<script>` tags within Astro components. Astro only ships JS for these hydrated scripts.
-- **CSS custom properties for theming**, not Tailwind's `dark:` variant. Colors are defined as CSS variables in `@theme` and overridden via `html.light` selectors. This means most components use inline `style` attributes referencing `var(--color-*)` rather than Tailwind utility classes for colors.
-- **Tailwind v4 uses `@theme` blocks** in CSS instead of a `tailwind.config.js` file. All theme tokens (colors, fonts) are in `src/styles/global.css`.
+- **Pages are layout only.** Copy lives in `src/data/*.ts` (and the blog collection); pages and components only style it. Changing wording never means touching markup, and changing the look never means touching content. Keep it that way.
+- **No JS frameworks.** The only script on the site is the theme toggle, vanilla JS in a `<script>` tag in `ThemeToggle.astro`.
+- **Theme tokens are Tailwind utilities.** Colors and fonts are declared once in the `@theme` block, which makes each one a utility (`bg-paper`, `text-ink`, `text-muted`, `border-line`, `bg-accent`, `font-display`). The utilities compile to `var(--color-*)`, and `html.dark` remaps the variables, so every element re-themes with no `dark:` variants and no inline `style` attributes.
 - **Content collections** use Astro 5's glob loader API. Config is at `src/content.config.ts` (not `src/content/config.ts`). Blog posts use `post.id` for routing (not `post.slug`).
 
 ---
 
 ## Design System
 
+The look is called **Grid**. It replaced an earlier dark, terminal-styled design in December 2026; nothing from that design (mono headings, gradients, glows, cards, entrance animations, splash screen) should come back.
+
 ### Philosophy
 
-Swiss-grid minimalism with a computer terminal aesthetic. Precision-engineered, not generic dark-mode tech. Think: Teenage Engineering product interfaces, Vercel's branding, Warp terminal's marketing site, Designer's Republic / Wipeout visual identity, Mirror's Edge environmental design.
+Flat Swiss-grid minimalism. A light page, black type, heavy and thin rules, one accent colour. The structure is the decoration.
 
 **Key principles:**
-- Typography as a graphic element — large, bold, tight-tracked mono headings
-- Strict grid-based layouts with visible structure and deliberate negative space
-- Geometric shapes (lines, rectangles, circles) as intentional decorative elements
-- Terminal-inspired touches done tastefully — cursor blinks, mono labels, code-like formatting
-- Fast, subtle animations (fade-in, slide-up) — never slow or heavy
-- Professional but not corporate tone
+- Typography does the work: very large page titles, small uppercase labels, generous body text
+- Rules, not boxes: sections are separated by lines. No cards, borders around content, shadows, gradients or rounded corners
+- One accent colour, used sparingly: the logo square, the entry numerals, the footer block
+- A left rail: section labels sit in a fixed 200px column with the content beside them
+- Almost no motion. Nothing animates on load or on scroll
+- Photos are black and white, so the accent stays the only colour on the page
 
 ### Color Palette
 
-All colors are defined as CSS custom properties in `src/styles/global.css` under the `@theme` block.
+All colors are tokens in the `@theme` block of `src/styles/global.css`. Light is the default theme; `html.dark` remaps them.
 
-**Accent colors (same in both modes):**
-| Token | Hex | Usage |
-|-------|-----|-------|
-| `--color-accent-blue` | `#0066FF` | Primary accent — links, CTAs, active states, timeline dots |
-| `--color-accent-coral` | `#FF3366` | Secondary accent — alternate timeline entries, demo links, decorative elements |
-| `--color-accent-yellow` | `#CCFF00` | Tertiary accent — status indicators, "active" badges, terminal dots |
+| Token | Utility | Light | Dark | Usage |
+|-------|---------|-------|------|-------|
+| `--color-paper` | `bg-paper` | `#EEEEEC` | `#121212` | Page background |
+| `--color-ink` | `text-ink`, `border-ink` | `#111111` | `#EEEEEC` | Text, heavy 2px rules |
+| `--color-muted` | `text-muted` | `#4A4A48` | `#A9A9A5` | Secondary text, labels, years |
+| `--color-line` | `border-line` | `#C9C9C6` | `#3A3A38` | 1px hairlines between rows |
+| `--color-wash` | `bg-wash` | `#E3E3E0` | `#1D1D1C` | Code blocks (the only tinted surface) |
+| `--color-accent` | `bg-accent` | `#D43A12` | `#D43A12` | Accent fills: logo square, footer block |
+| `--color-on-accent` | `text-on-accent` | `#FFFFFF` | `#FFFFFF` | Text on the accent fill (4.8:1) |
+| `--color-accent-ink` | `text-accent-ink` | `#D43A12` | `#F26A45` | Accent as text. Display sizes only (the numerals) |
 
-**Dark mode (default):**
-| Token | Hex | Usage |
-|-------|-----|-------|
-| `--color-bg` | `#0A0A0A` | Page background |
-| `--color-surface` | `#141414` | Cards, elevated panels, code blocks |
-| `--color-elevated` | `#1E1E1E` | Tags, nested surfaces |
-| `--color-border` | `#2A2A2A` | Borders, dividers, timeline lines |
-| `--color-text` | `#FAFAFA` | Primary text |
-| `--color-text-secondary` | `#999999` | Body text, descriptions, muted labels |
-
-**Light mode** (activated by `html.light` class):
-| Token | Hex | Usage |
-|-------|-----|-------|
-| `--color-bg-light` | `#F5F5F0` | Page background (warm off-white) |
-| `--color-surface-light` | `#FFFFFF` | Cards |
-| `--color-elevated-light` | `#EEEEE9` | Tags, nested surfaces |
-| `--color-border-light` | `#D4D4D0` | Borders |
-| `--color-text-light` | `#0A0A0A` | Primary text |
-| `--color-text-secondary-light` | `#525252` | Body text |
-
-**Important:** Light mode is NOT just an inverted dark mode. It uses warm off-whites (`#F5F5F0`, `#EEEEE9`) rather than pure white, and the accent colors remain unchanged.
+Changing the accent means changing `--color-accent` and `--color-accent-ink` (and the favicon). Check white text on the new fill is at least 4.5:1.
 
 ### Typography
 
 | Role | Font | Weight | Notes |
 |------|------|--------|-------|
-| Headings | JetBrains Mono | 700 | Tight tracking (`tracking-tight` / `tracking-tighter`). Used for all `h1`–`h4`, nav links, labels, dates, tags, terminal text |
-| Body | Inter | 400–500 | Standard line height. Used for paragraphs, descriptions |
-| Code/Terminal | JetBrains Mono | 400 | Used in code blocks, the terminal stats block, status labels |
+| Headings | Space Grotesk | 500, 700 | Tight negative tracking. `font-display` |
+| Body, labels | Inter | 400–600 | `font-sans` |
+| Code | JetBrains Mono | 400 | Blog code blocks only. `font-mono` |
 
-Tailwind tokens: `font-mono` → JetBrains Mono, `font-sans` → Inter.
+Use the named type styles in `global.css` rather than ad-hoc sizes:
 
-### Component Patterns
+| Class | Use |
+|-------|-----|
+| `.display` | Page titles (the name, "Projects", "About"). `clamp(3.5rem, 10.5vw, 8.5rem)` |
+| `.title-lg` | Entry titles on list pages |
+| `.title` | Row titles on the home page |
+| `.title-sm` | Job titles, degrees, award names |
+| `.label` | Small uppercase label: section names, tags, table headers |
+| `.meta` | Years and dates set beside a title |
+| `.numeral` | The large accent numeral in front of a list entry |
+| `.lede` | Opening paragraph |
+| `.action` | A text link on its own line ("All projects →") |
 
-**Cards** (ProjectCard, publication entries, award cards, blog post links):
-- Background: `var(--color-surface)`, border: `var(--color-border)`, rounded-lg
-- Hover: `hover:-translate-y-1` with transition
-- Accent line on hover: bottom border that scales in from left (`scale-x-0 → scale-x-100`)
-- Status dots: small colored circles (yellow=active, green=published, gray=completed)
+Sizes use `clamp()`, so the same markup works from phone to desktop.
 
-**Timeline entries** (experience, education):
-- Left-aligned with a vertical line and dot markers
-- Dots have a border in the accent color with a fill that scales in on hover
-- Alternating accent colors per entry (blue → coral → yellow)
+### Layout
 
-**Tags/badges:**
-- Small mono text, `var(--color-elevated)` background with `var(--color-border)` border
-- Used consistently across projects, blog posts, publications
+- `.shell`: the page container. 1200px max width, fluid gutter (`clamp(1.25rem, 4vw, 2.5rem)`)
+- `.rail` / `.rail-label` / `.rail-body`: the left-rail grid. 200px label column plus fluid body from 800px up, a single column below
+- Heavy rule (`border-t-2 border-ink`) between sections and list entries; hairline (`border-b border-line`) between rows inside a section
+- The header is not fixed. On narrow screens the page links wrap under the name; there is no hamburger menu
 
-**Section headers:**
-- `text-3xl md:text-5xl font-mono font-bold tracking-tight`
-- Often followed by a short colored bar (`h-1 w-16 rounded`) in an accent color
-- Subtitle in `var(--color-text-secondary)`
+### Components
 
-**The terminal block** (homepage):
-- Mimics a terminal window with three colored dots (coral, yellow, green)
-- Monospaced text with `$` prompt in accent-blue
-- Cursor blink animation at the end
+| Component | What it is |
+|-----------|------------|
+| `PageHeader` | Display title with an optional intro line (or a slot) to its right |
+| `Section` | Rail section: label on the left, content on the right, heavy rule on top |
+| `Entry` | Full list entry: numeral + year in the rail, then title, body, tags, links. `stacked` drops the rail for use inside a `Section` |
+| `ProjectEntry`, `PublicationEntry` | Thin wrappers that map a project or publication onto `Entry` |
+| `Row` | Compact row: title, year on the right, one line of description, hairline |
+| `CareerEntry` | One job or degree with its bullet points |
+| `SkillCategory` | Labelled, comma-separated list of skills |
+| `Facts` | Grid of label/value pairs, each under a thin rule |
+| `Navigation`, `Footer` | Site chrome. Both take props so `/ja` can reuse them with Japanese labels |
+| `ThemeToggle` | Light/dark button |
+
+### Links and interaction
+
+- Links are underlined by default (1px, 4px offset); hover thickens the line to 2px. Add `no-underline` only where a link is obviously a link (the nav)
+- External links open in a new tab and end with `↗`; internal ones end with `→`; downloads with `↓`
+- Hover styles are gated behind `@media (hover: hover) and (pointer: fine)`
+- The one pressable non-link (the theme toggle) uses `.pressable`: `scale(0.97)` on `:active`, 160ms
+- `:focus-visible` shows a 2px ink outline. Do not remove it
 
 ### Dark/Light Mode Implementation
 
-- Default is **dark** mode (`html` has class `dark`)
-- Toggle adds/removes `light` class on `<html>`
-- Preference is persisted to `localStorage` under key `theme`
-- A blocking inline script in `<head>` reads localStorage before paint to prevent flash
-- Components reference `var(--color-*)` tokens; light mode overrides use `html.light` CSS selectors
-- Theme toggle icons swap between sun (dark mode) and moon (light mode)
-- Both `initThemeToggle` and `initTypingEffect` re-run on `astro:after-swap` for View Transitions compatibility
+- Default is **light** (no class on `<html>`); the toggle adds `html.dark`
+- Preference is persisted to `localStorage` under key `theme` (`"dark"` or `"light"`)
+- A blocking inline script in `<head>` (BaseLayout and JaLayout) adds `dark` before first paint, so a saved dark preference never flashes light
+- The swap is instant: no transition, no wipe
+- Which icon the toggle shows is pure CSS keyed off `html.dark`
+- Blog code blocks carry two Shiki palettes (`astro.config.mjs`); `global.css` switches to the dark one under `html.dark`
 
-### Animations
+### Japanese page (`/ja`)
 
-- `animate-fade-in`: opacity 0→1, 0.6s ease-out
-- `animate-slide-up`: opacity 0→1 + translateY(1.5rem→0), 0.6s ease-out
-- `cursor-blink`: `::after` pseudo-element with `█` character, 1s step blink in accent-blue
-- Staggered delays via inline `animation-delay` + `opacity: 0` (animation fills forward)
-- Hover transitions: `transition-all duration-200` or `duration-300`
-- No heavy or slow animations — everything should feel snappy
-
-### Grid & Layout
-
-- Max content width: `max-w-6xl` (72rem / 1152px) centered with `mx-auto px-6`
-- Grid backgrounds: subtle 4rem × 4rem grid lines at 30% opacity (`.grid-overlay`)
-- Geometric decoration: rotated border rectangles, small filled circles/squares, positioned absolutely
-- Responsive: mobile-first, breakpoints at `sm:`, `md:`, `lg:`
-- Navigation: fixed top bar with backdrop blur, 16 (h-16) height
+One standalone page, not a translation of the site. All Japanese copy lives in `src/data/ja.ts`. `html[lang="ja"]` in `global.css` adds Noto Sans JP as the CJK fallback for both font tokens and relaxes the display tracking and leading, which are tuned for Latin type. Do not write or edit Japanese copy without the user's review.
 
 ---
 
@@ -139,34 +128,38 @@ Tailwind tokens: `font-mono` → JetBrains Mono, `font-sans` → Inter.
 
 ```
 src/
-├── components/
-│   ├── Navigation.astro    # Fixed top nav with mobile menu
-│   ├── Footer.astro        # Site footer with links and contact
-│   ├── ThemeToggle.astro   # Dark/light mode toggle button
-│   ├── TypingEffect.astro  # Typing animation (accepts phrases array)
-│   ├── ProjectCard.astro   # Project display card with tags, links, status
-│   ├── TimelineEntry.astro # Timeline item for experience/education
-│   └── SkillCategory.astro # Labeled group of skill tags
+├── components/         # See the Components table above
 ├── content/
-│   └── blog/               # Markdown blog posts
-├── content.config.ts       # Astro 5 content collection schema
+│   └── blog/           # Markdown blog posts
+├── content.config.ts   # Astro 5 content collection schema
+├── data/
+│   ├── profile.ts      # Name, role, bio, headline facts, social links, /links list
+│   ├── about.ts        # Skills, experience, education, awards
+│   ├── projects.ts     # Projects (home + /projects)
+│   ├── publications.ts # Publications (home + /publications)
+│   ├── documents.ts    # Paths to the resume and CV PDFs
+│   └── ja.ts           # Every Japanese string on /ja
 ├── layouts/
-│   ├── BaseLayout.astro    # Root layout (head, nav, footer, fonts, meta)
-│   └── BlogPostLayout.astro # Blog post wrapper with header and back link
+│   ├── BaseLayout.astro     # Root layout (head, nav, footer, fonts, meta)
+│   ├── BlogPostLayout.astro # Blog post wrapper
+│   ├── JaLayout.astro       # Root layout for /ja
+│   └── PdfRedirect.astro    # Forwarding page behind /resume and /cv
 ├── pages/
-│   ├── index.astro         # Home — hero, featured projects, terminal block
-│   ├── about.astro         # Bio, skills, experience, education, awards
-│   ├── projects.astro      # Project card grid
-│   ├── publications.astro  # Publication list with citation formatting
+│   ├── index.astro         # Home
+│   ├── about.astro         # Bio, facts, skills, experience, education, awards
+│   ├── projects.astro      # Project list
+│   ├── publications.astro  # Publication list
+│   ├── links.astro         # Link tree
+│   ├── ja.astro            # Japanese overview
+│   ├── resume.astro, cv.astro  # Short links to the PDFs
 │   └── blog/
 │       ├── index.astro     # Blog index (sorted by date)
 │       └── [id].astro      # Individual blog post (dynamic route)
-├── styles/
-│   └── global.css          # Tailwind v4 @theme, base styles, animations, prose
-└── env.d.ts
+└── styles/
+    └── global.css          # Tailwind v4 @theme tokens, type and layout styles, prose
 public/
-├── calvin_stahoviak.jpg    # Headshot
-└── favicon.svg             # Geometric "C" favicon
+├── archive/2025/       # The 2025 version of the site, linked from the footer
+└── favicon.svg         # Accent square with a geometric "C"
 ```
 
 The resume and CV PDFs are not in this repo. The Calvin-Stahoviak-Resume-CV
@@ -223,11 +216,11 @@ npm run preview  # Preview production build locally
 
 ## Conventions
 
-- **No JS frameworks** — keep interactivity in vanilla `<script>` tags
-- **Color via CSS variables** — use `var(--color-*)` in `style` attributes, not Tailwind color utilities (e.g., `text-red-500`), for any color that should respond to the theme
-- **Tailwind for layout/spacing** — use utility classes for margins, padding, flex, grid, responsive breakpoints, font sizing, etc.
-- **Monospaced elements** — dates, tags, status labels, navigation links, section subtitles should all use `font-mono`
-- **Accent color rotation** — when listing multiple timeline entries or categories, cycle through blue → coral → yellow for visual variety
-- **Status indicators** — small colored dots: yellow = active/in-progress, green = published/complete, gray = archived
-- **Hover effects** — cards lift (`hover:-translate-y-1`), links color-shift to accent-blue, accent underlines scale in from left
-- **Animation stagger** — hero elements use incremental `animation-delay` (0s, 0.15s, 0.3s, 0.45s) with initial `opacity: 0`
+- **Content in data, layout in pages.** New copy goes in `src/data/` (or a blog post), never inline in a page
+- **No JS frameworks** — keep interactivity in vanilla `<script>` tags, and add as little as possible
+- **Color via theme utilities** — `bg-paper`, `text-ink`, `text-muted`, `border-line`, `bg-accent`. Never Tailwind's built-in palette (`text-red-500`) and never a hard-coded hex in markup: neither follows the theme
+- **Type via the named styles** — `.display`, `.title-lg`, `.title`, `.title-sm`, `.label`, `.meta`, `.lede`
+- **Tailwind for layout/spacing** — margins, padding, flex, grid, breakpoints
+- **Rules, not boxes** — separate things with `border-ink` (2px) or `border-line` (1px) lines; no cards, shadows, rounded corners or gradients
+- **No decorative motion** — no entrance, scroll or hover animations
+- **Publication status** — a paper stays `status: "accepted"` in `publications.ts` until it is officially published

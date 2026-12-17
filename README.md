@@ -42,16 +42,23 @@ src/
 ├── components/     # Reusable UI components
 ├── content/
 │   └── blog/       # Blog posts (Markdown)
-├── layouts/        # Page layouts (Base, BlogPost)
-├── pages/          # Route pages
+├── data/           # All other site content (profile, projects, publications, ...)
+├── layouts/        # Page layouts (Base, BlogPost, Ja)
+├── pages/          # Route pages: layout only, they read from data/
 │   ├── index.astro
 │   ├── about.astro
 │   ├── projects.astro
 │   ├── publications.astro
+│   ├── links.astro
+│   ├── ja.astro
 │   └── blog/
 └── styles/         # Global CSS + Tailwind theme
-public/             # Static assets (images, favicon)
+public/             # Static assets (favicon, archived 2025 site)
 ```
+
+To change what the site says, edit the files in `src/data/`. To change how it
+looks, edit `src/styles/global.css` and `src/components/`. The design system
+is documented in `CLAUDE.md`.
 
 The resume and CV PDFs are built and published by the
 [Calvin-Stahoviak-Resume-CV](https://github.com/cjstahoviak/Calvin-Stahoviak-Resume-CV)

@@ -1,0 +1,57 @@
+---
+// A compact list row: title on the left, a year or date on the right, an
+// optional line of description underneath, and a hairline below. Used for
+// the home page lists and the awards list.
+interface Props {
+  title: string;
+  /** Year or date, right-aligned. */
+  aside?: string | number;
+  /** Makes the title a link. External URLs open in a new tab. */
+  href?: string;
+  /**
+   * `display` sets the title in the heading face, for short names.
+   * `text` sets it in the body face, for long titles such as papers.
+   * `small` is the heading face at a smaller size, for dense lists.
+   */
+  variant?: 'display' | 'text' | 'small';
+}
+
+const { title, aside, href, variant = 'display' } = Astro.props;
+
+const titleClass = {
+  display: 'title',
+  text: 'text-lg leading-[1.4] font-medium',
+  small: 'title-sm',
+}[variant];
+
+const external = href?.startsWith('http');
+---
+
+<div class="mb-5.5 border-b border-line pb-5.5">
+  <div class="flex items-baseline justify-between gap-6">
+    <h3 class={titleClass}>
+      {
+        href ? (
+          <a
+            href={href}
+            {...(external
+              ? { target: '_blank', rel: 'noopener noreferrer' }
+              : {})}
+          >
+            {title}
+          </a>
+        ) : (
+          title
+        )
+      }
+    </h3>
+    {aside && <span class="meta">{aside}</span>}
+  </div>
+  {
+    Astro.slots.has('default') && (
+      <div class="mt-2 max-w-[40rem] text-muted">
+        <slot />
+      </div>
+    )
+  }
+</div>

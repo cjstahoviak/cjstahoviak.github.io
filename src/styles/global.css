@@ -1,85 +1,237 @@
 @import "tailwindcss";
 
-/* ── Fonts ── */
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 100 800;
-  font-display: swap;
-  src: url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
-}
-
-/* ── Theme tokens ── */
+/* ── Theme tokens ──
+   Every token here becomes a Tailwind utility (bg-paper, text-ink,
+   text-muted, border-line, bg-accent, font-display, ...). The utilities
+   compile to var(--color-*), so remapping a token under html.dark below
+   re-themes every element that uses it. */
 @theme {
-  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system,
+    'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  /* Code only. Headings and labels never use the mono face. */
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
 
-  --color-accent-blue: #0066FF;
-  --color-accent-coral: #FF3366;
-  --color-accent-yellow: #CCFF00;
+  --color-paper: #EEEEEC; /* page background */
+  --color-wash: #E3E3E0; /* code blocks, the one tinted surface */
+  --color-ink: #111111; /* text and the heavy 2px rules */
+  --color-muted: #4A4A48; /* secondary text, 7.6:1 on paper */
+  --color-line: #C9C9C6; /* 1px hairlines between rows */
 
-  --color-bg: #0A0A0A;
-  --color-surface: #141414;
-  --color-elevated: #1E1E1E;
-  --color-border: #2A2A2A;
-  --color-text: #FAFAFA;
-  --color-text-secondary: #999999;
+  /* Accent fill: the logo square and the footer block. White text on it is
+     4.8:1 in both themes, so this value never changes with the theme. */
+  --color-accent: #D43A12;
+  --color-on-accent: #FFFFFF;
+  /* Accent as a text colour. Only ever used at display sizes (the entry
+     numerals), where 4.1:1 on paper clears the 3:1 large-text bar. */
+  --color-accent-ink: #D43A12;
 
-  --color-bg-light: #F5F5F0;
-  --color-surface-light: #FFFFFF;
-  --color-elevated-light: #EEEEE9;
-  --color-border-light: #D4D4D0;
-  --color-text-light: #0A0A0A;
-  --color-text-secondary-light: #525252;
-
-  /* "Ink" variants of the yellow and green accents, for anything that has to be
-     legible rather than merely decorative — badge labels, timeline dots. The
-     bright values are unreadable on a light page (#CCFF00 is 1.1:1 on white,
-     #22C55E is 2.0:1), so light mode swaps in darkened equivalents of the same
-     hue. Use the plain accent tokens for fills and bars, these for foregrounds. */
-  --color-accent-yellow-ink: #CCFF00;
-  --color-green-ink: #22C55E;
-  --color-accent-yellow-ink-light: #5C6900;
-  --color-green-ink-light: #166534;
-
-  /* Highlight on Calvin's name in a citation. The lime is 1.36:1 on a white
-     card — his own name was the least legible text on the page in light mode. */
-  --color-author-ink: #39FF14;
-  --color-author-ink-light: #2E7D0E;
-
-  --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-/* ── Light mode token remap ──
-   Components reference the base --color-* tokens via inline styles. Remap
-   them to their light-mode equivalents here so every component switches
-   theme automatically instead of rendering dark values on a light page. */
-html.light {
-  --color-bg: var(--color-bg-light);
-  --color-surface: var(--color-surface-light);
-  --color-elevated: var(--color-elevated-light);
-  --color-border: var(--color-border-light);
-  --color-text: var(--color-text-light);
-  --color-text-secondary: var(--color-text-secondary-light);
-  --color-accent-yellow-ink: var(--color-accent-yellow-ink-light);
-  --color-green-ink: var(--color-green-ink-light);
-  --color-author-ink: var(--color-author-ink-light);
+/* ── Dark theme ──
+   Light is the default. The toggle adds html.dark, which inverts paper and
+   ink and lifts the accent text so it stays legible on the dark page. */
+html.dark {
+  --color-paper: #121212;
+  --color-wash: #1D1D1C;
+  --color-ink: #EEEEEC;
+  --color-muted: #A9A9A5;
+  --color-line: #3A3A38;
+  --color-accent-ink: #F26A45;
+  color-scheme: dark;
+}
+
+/* ── Base ── */
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.55;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  /* Links are underlined everywhere by default; hover thickens the line.
+     Add `no-underline` for links that are obviously links (the nav). */
+  a {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    a:hover {
+      text-decoration-line: underline;
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+}
+
+/* ── Layout and type ──
+   The few named styles the whole site is built from. Sizes use clamp() so
+   the same markup works from phone to desktop without breakpoints. */
+@layer components {
+  /* Page container: 1200px column with a fluid gutter. */
+  .shell {
+    width: 100%;
+    max-width: 75rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  }
+
+  /* The left-rail layout: a fixed 200px label column and a fluid body. On
+     narrow screens it is a single column, label above body. */
+  .rail {
+    display: grid;
+    gap: 1rem 2.5rem;
+  }
+  .rail-label,
+  .rail-body {
+    min-width: 0;
+  }
+  /* Always the last column, so a rail with no label still lines up. */
+  .rail-body {
+    grid-column: -2 / -1;
+  }
+  @media (min-width: 50rem) {
+    .rail {
+      grid-template-columns: 12.5rem minmax(0, 1fr);
+    }
+  }
+
+  /* Page titles: the home page name, "Projects", "About". */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(3.5rem, 10.5vw, 8.5rem);
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+  }
+
+  /* Entry titles on list pages. */
+  .title-lg {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.625rem, 3vw, 2.375rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+
+  /* Row titles on the home page. */
+  .title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.375rem, 2.4vw, 1.875rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  /* Job titles, degrees, award names. */
+  .title-sm {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.125rem, 1.7vw, 1.375rem);
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+
+  /* Small uppercase label: section names, tags, table headers. */
+  .label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Years and dates set beside a title. */
+  .meta {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    color: var(--color-muted);
+    white-space: nowrap;
+  }
+
+  /* The large numeral in front of a list entry. */
+  .numeral {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 2.5rem;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--color-accent-ink);
+  }
+
+  /* Opening paragraph. */
+  .lede {
+    font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+    line-height: 1.45;
+  }
+
+  /* Text links that sit on their own line ("All projects →"). The padding
+     gives them a comfortable tap target without moving the baseline. */
+  .action {
+    display: inline-block;
+    padding-block: 0.375rem;
+    font-weight: 500;
+  }
+
+  /* Anything pressable that is not a text link. */
+  .pressable {
+    transition: transform 160ms var(--ease-out);
+  }
+  .pressable:active {
+    transform: scale(0.97);
+  }
+
+  /* Photos are black and white so the accent stays the only colour. */
+  .photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.05);
+  }
 }
 
 /* ── Japanese (/ja) typography ──
    Scoped to html[lang="ja"], so the English pages are untouched.
 
-   The font stacks put the Latin faces FIRST and let CJK glyphs fall through to
-   the Japanese faces. Font fallback is per-glyph, so mixed strings like
-   "PyTorch と強化学習" keep their Latin half in JetBrains Mono / Inter and only
-   the Japanese half switches — the brand type survives.
-
-   Overriding --font-mono and --font-sans (rather than adding new tokens) means
-   every existing .font-mono element on the page switches automatically, the
-   same way html.light remaps the color tokens above. */
+   The font stacks put the Latin faces FIRST and let CJK glyphs fall through
+   to Noto Sans JP. Font fallback is per-glyph, so mixed strings like
+   "PyTorch と強化学習" keep their Latin half in Space Grotesk / Inter and
+   only the Japanese half switches. */
 html[lang='ja'] {
-  --font-mono: 'JetBrains Mono', 'M PLUS 1 Code', ui-monospace, 'Hiragino Sans', 'Yu Gothic', Meiryo, monospace;
-  --font-sans: 'Inter', 'Noto Sans JP', ui-sans-serif, system-ui, 'Hiragino Sans', 'Yu Gothic', Meiryo, sans-serif;
+  --font-display: 'Space Grotesk', 'Noto Sans JP', 'Hiragino Sans',
+    'Yu Gothic', Meiryo, sans-serif;
+  --font-sans: 'Inter', 'Noto Sans JP', ui-sans-serif, system-ui,
+    'Hiragino Sans', 'Yu Gothic', Meiryo, sans-serif;
 
   /* 禁則処理 — never start a line with 。、）」 */
   line-break: strict;
@@ -87,303 +239,105 @@ html[lang='ja'] {
   overflow-wrap: break-word;
 }
 
-/* Tight tracking is tuned for Latin mono headings. CJK glyphs are already
-   full-width, so negative letter-spacing makes them collide. Wide tracking
-   (tracking-widest) is idiomatic in Japanese and is deliberately left alone. */
-html[lang='ja'] .tracking-tight,
-html[lang='ja'] .tracking-tighter {
+/* Negative tracking and sub-1 leading are tuned for Latin display type. CJK
+   glyphs are already full-width, so both make them collide. */
+html[lang='ja'] :is(.display, .title-lg, .title, .title-sm) {
   letter-spacing: normal;
+}
+html[lang='ja'] .display {
+  font-size: clamp(2.25rem, 6.5vw, 5rem);
+  line-height: 1.15;
+}
+html[lang='ja'] :is(.title-lg, .title) {
+  line-height: 1.3;
 }
 
 /* Japanese prose wants noticeably more leading than Latin. */
-html[lang='ja'] p,
-html[lang='ja'] li,
-html[lang='ja'] dd {
+html[lang='ja'] :is(p, li, dd) {
   line-height: 1.9;
 }
 
-/* The 日本語 link is the only Japanese text on the English pages, where
-   --font-mono has no CJK coverage. BaseLayout loads a 3-glyph subset for it. */
+/* The 日本語 link is the only Japanese text on the English pages, where the
+   Latin faces have no CJK coverage. BaseLayout loads a 3-glyph subset. */
 .lang-link-ja {
-  font-family: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', Meiryo, sans-serif;
-  letter-spacing: normal;
+  font-family: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', Meiryo,
+    sans-serif;
 }
 
-/* ── Base styles ── */
-@layer base {
-  html {
-    scroll-behavior: smooth;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-
-  body {
-    font-family: var(--font-sans);
-    background-color: var(--color-bg);
-    color: var(--color-text);
-    transition: background-color 0.3s ease, color 0.3s ease;
-  }
-
-  /* Light mode overrides */
-  html.light body {
-    background-color: var(--color-bg-light);
-    color: var(--color-text-light);
-  }
-
-  /* Selection */
-  ::selection {
-    background-color: var(--color-accent-blue);
-    color: white;
-  }
-
-  /* Scrollbar */
-  ::-webkit-scrollbar {
-    width: 6px;
-  }
-  ::-webkit-scrollbar-track {
-    background: var(--color-bg);
-  }
-  ::-webkit-scrollbar-thumb {
-    background: var(--color-border);
-    border-radius: 3px;
-  }
-  html.light ::-webkit-scrollbar-track {
-    background: var(--color-bg-light);
-  }
-  html.light ::-webkit-scrollbar-thumb {
-    background: var(--color-border-light);
-  }
-}
-
-/* ── Utility classes ── */
-@layer utilities {
-  .text-gradient {
-    background: linear-gradient(135deg, var(--color-accent-blue), var(--color-accent-coral));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .grid-overlay {
-    background-image:
-      linear-gradient(to right, var(--color-border) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--color-border) 1px, transparent 1px);
-    background-size: 4rem 4rem;
-    opacity: 0.3;
-    animation: gridDrift 20s linear infinite;
-  }
-
-  html.light .grid-overlay {
-    background-image:
-      linear-gradient(to right, var(--color-border-light) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--color-border-light) 1px, transparent 1px);
-  }
-
-  .grid-glow {
-    background-image:
-      linear-gradient(to right, var(--color-accent-blue) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--color-accent-blue) 1px, transparent 1px);
-    background-size: 4rem 4rem;
-    opacity: 0.4;
-    animation: gridDrift 20s linear infinite;
-    -webkit-mask-image: radial-gradient(circle 300px at var(--mouse-x, -1000px) var(--mouse-y, -1000px), white, transparent);
-    mask-image: radial-gradient(circle 300px at var(--mouse-x, -1000px) var(--mouse-y, -1000px), white, transparent);
-  }
-
-  html.light .grid-glow {
-    background-image:
-      linear-gradient(to right, var(--color-accent-blue) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--color-accent-blue) 1px, transparent 1px);
-    opacity: 0.25;
-  }
-
-  .animate-fade-in {
-    animation: fadeIn 0.6s var(--ease-out-expo) forwards;
-  }
-
-  .animate-slide-up {
-    animation: slideUp 0.8s var(--ease-out-expo) forwards;
-  }
-
-  .cursor-blink::after {
-    content: '█';
-    animation: blink 1s step-end infinite;
-    color: var(--color-accent-blue);
-  }
-
-  .scramble-cursor {
-    color: inherit;
-    background: currentColor;
-    -webkit-text-fill-color: transparent;
-  }
-
-  /* Accent bars: delay on hover-enter only, instant retract on leave */
-  .accent-bar-1 { transition-delay: 0s; }
-  .group:hover .accent-bar-1 { transition-delay: 0.2s; }
-  .accent-bar-2 { transition-delay: 0s; }
-  .group:hover .accent-bar-2 { transition-delay: 0.4s; }
-
-  /* Active press feedback.
-     Only put this on elements that actually navigate or act (<a>, <button>).
-     On a static card it promises a click target that isn't there. */
-  .active-press {
-    cursor: pointer;
-  }
-  .active-press:active {
-    scale: 0.97;
-  }
-
-  /* Featured carousel. Runs continuously — hovering a card does not pause it. */
-  .marquee-track {
-    width: max-content;
-    animation: marquee var(--marquee-duration, 60s) linear infinite;
-  }
-
-  /* Timeline dot fill transition */
-  .timeline-dot-fill {
-    transition: transform 0.3s var(--ease-out-expo), opacity 0.3s var(--ease-out-expo);
-  }
-
-  /* Archive dropdown animation */
-  .dropdown-anim {
-    transition: opacity 0.15s var(--ease-out-expo), transform 0.15s var(--ease-out-expo);
-    transform-origin: top right;
-  }
-
-  /* Mobile menu animation */
-  .mobile-menu-anim {
-    max-height: 0;
-    opacity: 0;
-    overflow: hidden;
-    transition: max-height 0.3s var(--ease-out-expo), opacity 0.2s var(--ease-out-expo);
-  }
-  .mobile-menu-anim.open {
-    max-height: 400px;
-    opacity: 1;
-  }
-
-  /* Logo dot transition */
-  .nav-logo-dot {
-    transition: width 0.3s var(--ease-out-expo), height 0.3s var(--ease-out-expo), left 0.3s var(--ease-out-expo), top 0.3s var(--ease-out-expo), margin-top 0.3s var(--ease-out-expo), border-radius 0.3s var(--ease-out-expo), background 0.3s var(--ease-out-expo);
-  }
-}
-
-/* ── Touch device: disable hover lifts ── */
-@media not ((hover: hover) and (pointer: fine)) {
-  [class*="hover:-translate-y"]:hover {
-    translate: 0 !important;
-  }
-}
-
-/* ── Animations ── */
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes slideUp {
-  from { opacity: 0; transform: translateY(1.5rem); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
-@keyframes gridDrift {
-  from { background-position: 0 0; }
-  to { background-position: 4rem 4rem; }
-}
-
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-/* ── Typography for blog posts ── */
+/* ── Blog post typography ── */
 .prose {
   max-width: 65ch;
-  line-height: 1.75;
+  font-size: 1.0625rem;
+  line-height: 1.7;
 }
-.prose h1, .prose h2, .prose h3, .prose h4 {
-  font-family: var(--font-mono);
-  font-weight: 700;
+.prose :is(h1, h2, h3, h4) {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.2;
   letter-spacing: -0.02em;
   margin-top: 2em;
-  margin-bottom: 0.75em;
-  color: var(--color-text);
+  margin-bottom: 0.6em;
 }
-html.light .prose h1, html.light .prose h2, html.light .prose h3, html.light .prose h4 {
-  color: var(--color-text-light);
-}
+.prose > :first-child { margin-top: 0; }
 .prose h1 { font-size: 2rem; }
-.prose h2 { font-size: 1.5rem; border-bottom: 1px solid var(--color-border); padding-bottom: 0.5rem; }
-html.light .prose h2 { border-bottom-color: var(--color-border-light); }
+.prose h2 { font-size: 1.625rem; }
 .prose h3 { font-size: 1.25rem; }
-.prose p { margin-bottom: 1.25em; color: var(--color-text-secondary); }
-html.light .prose p { color: var(--color-text-secondary-light); }
-.prose a { color: var(--color-accent-blue); text-decoration: underline; text-underline-offset: 3px; }
-.prose a:hover { color: var(--color-accent-coral); }
+.prose h4 { font-size: 1.0625rem; }
+.prose p { margin-bottom: 1.25em; }
 .prose code {
   font-family: var(--font-mono);
   font-size: 0.875em;
-  background: var(--color-surface);
-  padding: 0.2em 0.4em;
-  border-radius: 4px;
-  border: 1px solid var(--color-border);
-}
-html.light .prose code {
-  background: var(--color-elevated-light);
-  border-color: var(--color-border-light);
+  background: var(--color-wash);
+  padding: 0.15em 0.35em;
 }
 .prose pre {
-  background: var(--color-surface) !important;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
+  /* !important beats the inline background Shiki puts on <pre>. */
+  background: var(--color-wash) !important;
+  border-left: 2px solid var(--color-ink);
   padding: 1.25rem;
   overflow-x: auto;
   margin: 1.5em 0;
-}
-html.light .prose pre {
-  background: var(--color-elevated-light) !important;
-  border-color: var(--color-border-light);
+  font-size: 0.9375rem;
+  line-height: 1.6;
 }
 .prose pre code {
   background: transparent;
-  border: none;
   padding: 0;
 }
-.prose ul, .prose ol { margin: 1em 0; padding-left: 1.5em; color: var(--color-text-secondary); }
-html.light .prose ul, html.light .prose ol { color: var(--color-text-secondary-light); }
-.prose li { margin-bottom: 0.5em; }
-.prose blockquote {
-  border-left: 3px solid var(--color-accent-blue);
-  padding-left: 1em;
-  margin: 1.5em 0;
-  color: var(--color-text-secondary);
-  font-style: italic;
+/* Code blocks are highlighted with two palettes (astro.config.mjs). The
+   light one is inline; this switches every token to the dark one. */
+html.dark .prose .astro-code,
+html.dark .prose .astro-code span {
+  color: var(--shiki-dark) !important;
 }
-html.light .prose blockquote { color: var(--color-text-secondary-light); }
-.prose img { border-radius: 8px; margin: 1.5em 0; }
-.prose hr { border: none; border-top: 1px solid var(--color-border); margin: 2em 0; }
-html.light .prose hr { border-top-color: var(--color-border-light); }
+.prose :is(ul, ol) {
+  margin: 1em 0;
+  padding-left: 1.5em;
+}
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose li { margin-bottom: 0.5em; }
+.prose li::marker { color: var(--color-muted); }
+.prose blockquote {
+  border-left: 2px solid var(--color-ink);
+  padding-left: 1.25em;
+  margin: 1.5em 0;
+  color: var(--color-muted);
+}
+.prose img { margin: 1.5em 0; }
+.prose hr {
+  border: none;
+  border-top: 1px solid var(--color-line);
+  margin: 2em 0;
+}
 
 /* ── Reduced motion ── */
-@keyframes fadeInReduced {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-
-  .animate-fade-in,
-  .animate-slide-up {
-    animation: fadeInReduced 0.3s ease forwards !important;
   }
 }

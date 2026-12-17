@@ -1,22 +1,23 @@
 // Single source of truth for projects.
-// Rendered by the Featured Work carousel (index.astro) and the projects page (projects.astro).
-// Edit here — both pages update. The exported list is sorted newest first.
+// Rendered by the home page list (index.astro) and the projects page
+// (projects.astro). Edit here — both pages update. The exported list is
+// sorted newest first.
 
 export interface Project {
   title: string;
   /** Full description, shown on the projects page. */
   description: string;
-  /** Year of the work, rendered in the top-right corner of the card. */
+  /** Year of the work, shown beside the title. */
   year: number;
-  /** 2–5 skills demonstrated by the project. Rendered only on the featured carousel. */
+  /** 2–5 skills demonstrated by the project. Shown on the projects page. */
   skillTags: string[];
-  /** Primary destination — live site, repo, or write-up. Renders the "view page" link. */
+  /** Primary destination — live site, repo, or write-up. Renders "View page". */
   link?: string;
-  /** Optional live demo, when it is separate from `link`. Renders "view demo". */
+  /** Optional live demo, when it is separate from `link`. Renders "View demo". */
   demo?: string;
   /**
-   * Optional shorter variants for the featured carousel, whose cards are a
-   * fixed 350×300px. Any field omitted here falls back to the full version.
+   * Optional shorter variants for the home page, which lists each project in
+   * a line or two. Any field omitted here falls back to the full version.
    */
   featured?: {
     description?: string;

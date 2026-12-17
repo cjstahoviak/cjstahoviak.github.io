@@ -17,50 +17,36 @@ const formattedDate = date.toLocaleDateString('en-US', {
 ---
 
 <BaseLayout title={`${title} — Calvin Stahoviak`} description={description}>
-  <article class="max-w-3xl mx-auto px-6 pt-28 pb-20">
+  <article class="shell pb-16">
     <!-- Header -->
-    <header class="mb-12">
-      <div class="flex items-center gap-3 mb-4 font-mono text-sm" style={`color: var(--color-text-secondary)`}>
-        <time datetime={date.toISOString()}>{formattedDate}</time>
-        {tags && tags.length > 0 && (
-          <>
-            <span style={`color: var(--color-border)`}>|</span>
-            <div class="flex gap-2 flex-wrap">
-              {tags.map((tag) => (
-                <span
-                  class="px-2 py-0.5 text-xs rounded"
-                  style={`background: var(--color-surface); border: 1px solid var(--color-border); color: var(--color-accent-blue)`}
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </>
-        )}
-      </div>
-      <h1 class="text-4xl md:text-5xl font-mono font-bold tracking-tight mb-4" style={`color: var(--color-text)`}>
+    <header class="max-w-[56rem] pt-18 pb-12">
+      <h1
+        class="font-display text-[clamp(2.25rem,6vw,4.5rem)] leading-none
+          font-bold tracking-[-0.04em] text-balance"
+      >
         {title}
       </h1>
-      <p class="text-lg" style={`color: var(--color-text-secondary)`}>{description}</p>
-      <div class="mt-8 h-px" style={`background: var(--color-border)`}></div>
+      <p class="lede mt-6 text-muted">{description}</p>
     </header>
 
-    <!-- Content -->
-    <div class="prose">
-      <slot />
+    <!-- Date and tags in the rail, the post beside them -->
+    <div class="rail border-t-2 border-ink pt-7">
+      <div class="label rail-label flex flex-col gap-1 text-muted">
+        <time datetime={date.toISOString()} class="text-ink">
+          {formattedDate}
+        </time>
+        {tags && tags.length > 0 && <span>{tags.join(' · ')}</span>}
+      </div>
+      <div class="rail-body">
+        <div class="prose">
+          <slot />
+        </div>
+      </div>
     </div>
 
     <!-- Back link -->
-    <div class="mt-16 pt-8" style={`border-top: 1px solid var(--color-border)`}>
-      <a
-        href="/blog"
-        class="inline-flex items-center gap-2 font-mono text-sm transition-colors"
-        style={`color: var(--color-text-secondary)`}
-        onmouseover="this.style.color='var(--color-accent-blue)'"
-        onmouseout="this.style.color='var(--color-text-secondary)'"
-      >
-        <span>&larr;</span> Back to all posts
-      </a>
+    <div class="mt-16 border-t border-line pt-6">
+      <a href="/blog" class="action">← Back to all posts</a>
     </div>
   </article>
 </BaseLayout>

@@ -1,0 +1,54 @@
+---
+// One project in a list. Takes the fields of a Project (src/data/projects.ts)
+// or its Japanese counterpart (src/data/ja.ts) and renders them as an Entry.
+import Entry from './Entry.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  year: number | string;
+  /** 1-based position in the list, rendered as "01", "02", ... */
+  index: number;
+  skillTags?: string[];
+  /** Primary external page (repo, paper, write-up). */
+  link?: string;
+  /** Optional live demo, when it is separate from `link`. */
+  demo?: string;
+  /** Link text overrides. Used by /ja. */
+  linkLabel?: string;
+  demoLabel?: string;
+  stacked?: boolean;
+  level?: 2 | 3;
+}
+
+const {
+  title,
+  description,
+  year,
+  index,
+  skillTags,
+  link,
+  demo,
+  linkLabel = 'View page',
+  demoLabel = 'View demo',
+  stacked,
+  level,
+} = Astro.props;
+
+const links = [
+  link && { label: linkLabel, href: link },
+  demo && { label: demoLabel, href: demo },
+].filter((item) => !!item);
+---
+
+<Entry
+  title={title}
+  number={String(index).padStart(2, '0')}
+  aside={year}
+  tags={skillTags}
+  links={links}
+  stacked={stacked}
+  level={level}
+>
+  <p>{description}</p>
+</Entry>

@@ -1,0 +1,32 @@
+---
+// One job or degree: title with its dates set against it, the organisation
+// and place underneath, then the bullet points.
+interface Props {
+  title: string;
+  subtitle: string;
+  date: string;
+  location: string;
+  items?: string[];
+}
+
+const { title, subtitle, date, location, items } = Astro.props;
+---
+
+<article class="mb-7 border-b border-line pb-7">
+  <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+    <h3 class="title-sm">{title}</h3>
+    <span class="meta text-base">{date}</span>
+  </div>
+  <p class="mt-1 text-muted">
+    {subtitle} <span aria-hidden="true">&middot;</span> {location}
+  </p>
+  {
+    items && items.length > 0 && (
+      <ul class="mt-3.5 flex max-w-[46rem] list-disc flex-col gap-2 pl-5 marker:text-muted">
+        {items.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    )
+  }
+</article>

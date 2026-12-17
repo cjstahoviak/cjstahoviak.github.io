@@ -1,13 +1,13 @@
 // Single source of truth for publications.
-// Rendered by the Featured Work carousel (index.astro) and the publications
-// page (publications.astro, via PublicationEntry.astro). Edit here — both
-// pages update. The exported list is sorted newest first, and citation
-// numbers [n] follow that order.
+// Rendered by the home page list (index.astro) and the publications page
+// (publications.astro, via PublicationEntry.astro). Edit here — both pages
+// update. The exported list is sorted newest first, and the entry numbers
+// on the publications page follow that order.
 
 export interface Publication {
   /** Full paper title, as shown on the publications page. */
   title: string;
-  /** Optional shorter title for the fixed-size featured carousel card. */
+  /** Optional shorter title, for layouts too tight for the full one. */
   shortTitle?: string;
   /** Lead author in citation form, e.g. "Stahoviak, C." — rendered as "<lead> et al." */
   leadAuthor: string;
@@ -15,7 +15,7 @@ export interface Publication {
   venue: string;
   year: number;
   status: "accepted" | "published";
-  /** 2–5 skills demonstrated by the work. Rendered only on the featured carousel. */
+  /** 2–5 skills demonstrated by the work. Not currently rendered. */
   skillTags: string[];
   /** External "see more" link (paper page, DOI, etc.). */
   link?: string;
@@ -72,9 +72,3 @@ const entries: Publication[] = [
  * year keep the order they appear in above — reorder them there to control it.
  */
 export const publications: Publication[] = [...entries].sort((a, b) => b.year - a.year);
-
-/** Citation-style one-liner for compact cards, e.g. "Stahoviak, C. et al. — MECC, 2026. (accepted)" */
-export function citationSummary(pub: Publication): string {
-  const suffix = pub.status === "accepted" ? " (accepted)" : "";
-  return `${pub.leadAuthor} et al. — ${pub.venue}, ${pub.year}.${suffix}`;
-}

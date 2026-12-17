@@ -10,6 +10,13 @@ export default defineConfig({
       filter: (page) => !/\/(resume|cv)\/$/.test(page),
     }),
   ],
+  markdown: {
+    // Code blocks carry both palettes; global.css switches to the dark one
+    // under html.dark.
+    shikiConfig: {
+      themes: { light: 'github-light', dark: 'github-dark' },
+    },
+  },
   vite: {
     plugins: [tailwindcss()],
   },
