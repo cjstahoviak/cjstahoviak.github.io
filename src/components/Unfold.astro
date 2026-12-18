@@ -1,0 +1,138 @@
+---
+// Unfolds its content like a sheet of paper when the page opens: the content
+// is cut into horizontal strips that swing down one after another, each
+// hinged on the strip above. CSS only.
+//
+// The strips are copies of the content, shown only while the animation runs.
+// When it ends they are hidden and the real content takes their place, so
+// what the reader selects, and what a screen reader meets, is never a copy.
+// With reduced motion the copies are never shown.
+interface Props {
+  /** How many folds the sheet has. */
+  panels?: number;
+}
+
+const { panels = 3 } = Astro.props;
+const html = await Astro.slots.render('default');
+// The copies are decoration: no second <h1>, no repeated alt text.
+const copy = html
+  .replace(/<(\/?)h1\b/g, '<$1div')
+  .replace(/\salt="[^"]*"/g, ' alt=""');
+const strips = Array.from({ length: panels }, (_, i) => i);
+---
+
+<div class="unfold" style={`--panels: ${panels}`}>
+  <div class="unfold-content"><Fragment set:html={html} /></div>
+  <div class="unfold-strips" aria-hidden="true" inert>
+    {
+      strips.map((i) => (
+        <div class="unfold-strip" style={`--i: ${i}`}>
+          <div class="unfold-copy" set:html={copy} />
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .unfold {
+    position: relative;
+    /* One strip's swing, and the wait before the next one starts. */
+    --unfold-time: 520ms;
+    --unfold-step: 150ms;
+    --unfold-total: calc(
+      var(--unfold-time) + (var(--panels) - 1) * var(--unfold-step)
+    );
+  }
+
+  /* The real content stays hidden until the strips have landed. */
+  .unfold-content {
+    animation: unfold-show 1ms linear var(--unfold-total) both;
+  }
+
+  .unfold-strips {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    perspective: 87.5rem;
+    animation: unfold-hide 1ms linear var(--unfold-total) forwards;
+  }
+
+  /* One strip: a window onto its own slice of a full copy. */
+  .unfold-strip {
+    position: absolute;
+    inset-inline: 0;
+    top: calc(100% / var(--panels) * var(--i));
+    height: calc(100% / var(--panels));
+    overflow: hidden;
+    transform-origin: top center;
+    backface-visibility: hidden;
+    animation: unfold-swing var(--unfold-time) var(--ease-out)
+      calc(var(--i) * var(--unfold-step)) both;
+  }
+
+  .unfold-copy {
+    height: calc(100% * var(--panels));
+    transform: translateY(calc(-100% / var(--panels) * var(--i)));
+  }
+
+  /* A strip is tinted while it is still tilted away, which is what makes it
+     read as a sheet. Ink is dark on the light page and light on the dark
+     one, so the tint shows in both themes. */
+  .unfold-strip::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-ink);
+    opacity: 0;
+    animation: unfold-shade var(--unfold-time) var(--ease-out)
+      calc(var(--i) * var(--unfold-step)) both;
+  }
+
+  @keyframes unfold-swing {
+    from {
+      transform: rotateX(-90deg);
+      opacity: 0;
+    }
+    15% {
+      opacity: 1;
+    }
+    to {
+      transform: rotateX(0deg);
+      opacity: 1;
+    }
+  }
+
+  @keyframes unfold-shade {
+    from {
+      opacity: 0.22;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes unfold-show {
+    from {
+      visibility: hidden;
+    }
+    to {
+      visibility: visible;
+    }
+  }
+
+  @keyframes unfold-hide {
+    to {
+      visibility: hidden;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .unfold-strips {
+      display: none;
+    }
+    .unfold-content {
+      animation: none;
+    }
+  }
+</style>

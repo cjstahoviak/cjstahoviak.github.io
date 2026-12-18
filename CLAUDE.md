@@ -35,8 +35,8 @@ Flat Swiss-grid minimalism. A light page, black type, heavy and thin rules, one 
 - Rules, not boxes: sections are separated by lines. No cards, borders around content, shadows, gradients or rounded corners
 - One accent colour, used sparingly. As a fill: the logo square, the square in front of each section label, the footer block. As a thin mark on the page: the entry numerals, link underlines, list bullets. Body text is never set in it
 - A left rail: section labels sit in a fixed 200px column with the content beside them
-- Almost no motion. Nothing animates on load or on scroll
-- Photos are black and white (`.photo`), so the accent stays the only colour on the page. The one exception is the portrait on the home page, which is in colour (`.photo-color`)
+- Almost no motion. The one entrance animation is the home hero, which unfolds like a sheet of paper on load (`Unfold`). Nothing else animates on load or on scroll
+- Photos are black and white (`.photo`), so the accent stays the only colour on the page. The one exception is the portrait on the home page, which is in colour (`.photo-color`) and has a folded corner (`.dog-ear`)
 
 ### Color Palette
 
@@ -101,6 +101,7 @@ Sizes use `clamp()`, so the same markup works from phone to desktop.
 | `Emphasis` | Renders a line of copy with any `**marked**` phrase in semibold. Used for skills and bullet points; the markers live in `src/data/about.ts` |
 | `Navigation`, `Footer` | Site chrome. Both take props so `/ja` can reuse them with Japanese labels |
 | `ThemeToggle` | Light/dark button |
+| `Unfold` | Unfolds its content in horizontal strips when the page opens. CSS only; the strips are hidden copies swapped for the real content when it ends, and skipped under reduced motion. Home hero only |
 
 ### Links and interaction
 
@@ -222,5 +223,5 @@ npm run preview  # Preview production build locally
 - **Type via the named styles** — `.display`, `.title-lg`, `.title`, `.title-sm`, `.label`, `.meta`, `.lede`
 - **Tailwind for layout/spacing** — margins, padding, flex, grid, breakpoints
 - **Rules, not boxes** — separate things with `border-ink` (2px) or `border-line` (1px) lines; no cards, shadows, rounded corners or gradients
-- **No decorative motion** — no entrance, scroll or hover animations
+- **No decorative motion** — no entrance, scroll or hover animations, apart from the home hero's unfold
 - **Publication status** — a paper stays `status: "accepted"` in `publications.ts` until it is officially published
