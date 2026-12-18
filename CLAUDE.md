@@ -36,7 +36,7 @@ Flat Swiss-grid minimalism. A light page, black type, heavy and thin rules, one 
 - One accent colour, used sparingly: the logo square, the entry numerals, the footer block
 - A left rail: section labels sit in a fixed 200px column with the content beside them
 - Almost no motion. Nothing animates on load or on scroll
-- Photos are black and white, so the accent stays the only colour on the page
+- Photos are black and white (`.photo`), so the accent stays the only colour on the page. The one exception is the portrait on the home page, which is in colour (`.photo-color`)
 
 ### Color Palette
 
