@@ -1,20 +1,37 @@
 ---
-// A grid of labelled facts, each under its own thin rule: four columns on
-// wide screens, two on narrow ones.
+// A row of labelled facts, each under its own thin rule: four columns on
+// wide screens, two on narrow ones. A column holds one fact, or a few related
+// facts stacked (employer over role). Rows line up across columns.
+interface Fact {
+  label: string;
+  value: string;
+}
+
 interface Props {
-  items: { label: string; value: string }[];
+  /** One entry per column. An array stacks related facts in that column. */
+  items: (Fact | Fact[])[];
 }
 
 const { items } = Astro.props;
+const columns = items.map((item) => (Array.isArray(item) ? item : [item]));
+const rows = Math.max(...columns.map((column) => column.length));
+// Each column spans every row and shares the grid's row tracks (subgrid), so
+// the second fact in one column sits level with the second in the next.
+// Spelled out so Tailwind can see the class names.
+const span = ['', 'row-span-1', 'row-span-2', 'row-span-3'][rows];
 ---
 
-<dl class="grid grid-cols-2 gap-x-6 gap-y-7 md:grid-cols-4 md:gap-x-8">
+<div class="grid grid-cols-2 gap-x-6 gap-y-7 md:grid-cols-4 md:gap-x-8">
   {
-    items.map(({ label, value }) => (
-      <div class="flex flex-col gap-1.5 border-t border-ink pt-3">
-        <dt class="label text-xs text-muted">{label}</dt>
-        <dd class="text-[1.0625rem] leading-[1.4] font-medium">{value}</dd>
-      </div>
+    columns.map((column) => (
+      <dl class:list={['grid grid-rows-subgrid', span]}>
+        {column.map(({ label, value }) => (
+          <div class="flex flex-col gap-1.5 border-t border-ink pt-3">
+            <dt class="label text-xs text-muted">{label}</dt>
+            <dd class="text-[1.0625rem] leading-[1.4] font-medium">{value}</dd>
+          </div>
+        ))}
+      </dl>
     ))
   }
-</dl>
+</div>

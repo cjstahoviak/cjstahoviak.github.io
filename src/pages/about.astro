@@ -17,14 +17,21 @@ import { skills, experience, education, awards } from '../data/about';
 // short link would save the forwarding page instead of the PDF.
 import { resumePdf, cvPdf } from '../data/documents';
 
+// One entry per column; related facts are stacked so they read together.
 const quickInfo = [
-  { label: 'Role', value: profile.role },
-  { label: 'Employer', value: profile.employer },
-  { label: 'Location', value: profile.location },
-  { label: 'Education', value: profile.degree },
-  { label: 'University', value: profile.university },
+  [
+    { label: 'Employer', value: profile.employer },
+    { label: 'Role', value: profile.role },
+  ],
+  [
+    { label: 'University', value: profile.university },
+    { label: 'Education', value: profile.degree },
+  ],
+  [
+    { label: 'Location', value: profile.location },
+    { label: 'Clearance', value: profile.clearance },
+  ],
   { label: 'Focus', value: profile.focus },
-  { label: 'Clearance', value: profile.clearance },
 ];
 ---
 
