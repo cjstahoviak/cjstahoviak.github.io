@@ -24,7 +24,7 @@ import { linkTree } from '../data/profile';
                 gap-6 py-5 no-underline"
             >
               <span class="link-row-label">{label}</span>
-              <span class="text-muted" aria-hidden="true">↗</span>
+              <span class="text-accent-ink" aria-hidden="true">↗</span>
             </a>
           </li>
         ))
@@ -41,7 +41,7 @@ import { linkTree } from '../data/profile';
       text-decoration-line: none;
     }
     .link-row:hover .link-row-label {
-      text-decoration: underline 2px;
+      text-decoration: underline 2px var(--color-accent-ink);
       text-underline-offset: 6px;
     }
   }

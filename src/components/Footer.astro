@@ -44,7 +44,7 @@ const isExternal = (href: string) => href.startsWith('http');
         links.map(({ label, href }) => (
           <a
             href={href}
-            class="py-1.5"
+            class="py-1.5 decoration-current"
             {...(isExternal(href)
               ? { target: '_blank', rel: 'noopener noreferrer' }
               : {})}

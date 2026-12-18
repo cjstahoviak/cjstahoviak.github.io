@@ -22,7 +22,7 @@ const { title, subtitle, date, location, items } = Astro.props;
   </p>
   {
     items && items.length > 0 && (
-      <ul class="mt-3.5 flex max-w-[46rem] list-disc flex-col gap-2 pl-5 marker:text-muted">
+      <ul class="mt-3.5 flex max-w-[46rem] list-disc flex-col gap-2 pl-5 marker:text-accent-ink">
         {items.map((item) => (
           <li>{item}</li>
         ))}

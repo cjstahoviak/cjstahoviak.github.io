@@ -33,7 +33,7 @@ Flat Swiss-grid minimalism. A light page, black type, heavy and thin rules, one 
 **Key principles:**
 - Typography does the work: very large page titles, small uppercase labels, generous body text
 - Rules, not boxes: sections are separated by lines. No cards, borders around content, shadows, gradients or rounded corners
-- One accent colour, used sparingly: the logo square, the entry numerals, the footer block
+- One accent colour, used sparingly. As a fill: the logo square, the square in front of each section label, the footer block. As a thin mark on the page: the entry numerals, link underlines, list bullets. Body text is never set in it
 - A left rail: section labels sit in a fixed 200px column with the content beside them
 - Almost no motion. Nothing animates on load or on scroll
 - Photos are black and white (`.photo`), so the accent stays the only colour on the page. The one exception is the portrait on the home page, which is in colour (`.photo-color`)
@@ -49,9 +49,9 @@ All colors are tokens in the `@theme` block of `src/styles/global.css`. Light is
 | `--color-muted` | `text-muted` | `#4A4A48` | `#A9A9A5` | Secondary text, labels, years |
 | `--color-line` | `border-line` | `#C9C9C6` | `#3A3A38` | 1px hairlines between rows |
 | `--color-wash` | `bg-wash` | `#E3E3E0` | `#1D1D1C` | Code blocks (the only tinted surface) |
-| `--color-accent` | `bg-accent` | `#D43A12` | `#D43A12` | Accent fills: logo square, footer block |
+| `--color-accent` | `bg-accent` | `#D43A12` | `#D43A12` | Accent fills: logo square, section-label squares, footer block |
 | `--color-on-accent` | `text-on-accent` | `#FFFFFF` | `#FFFFFF` | Text on the accent fill (4.8:1) |
-| `--color-accent-ink` | `text-accent-ink` | `#D43A12` | `#F26A45` | Accent as text. Display sizes only (the numerals) |
+| `--color-accent-ink` | `text-accent-ink` | `#D43A12` | `#F26A45` | Accent drawn on the page: the numerals, link underlines, list bullets. 4.1:1 on paper, so never small text |
 
 Changing the accent means changing `--color-accent` and `--color-accent-ink` (and the favicon). Check white text on the new fill is at least 4.5:1.
 
@@ -91,7 +91,7 @@ Sizes use `clamp()`, so the same markup works from phone to desktop.
 | Component | What it is |
 |-----------|------------|
 | `PageHeader` | Display title with an optional intro line (or a slot) to its right |
-| `Section` | Rail section: label on the left, content on the right, heavy rule on top |
+| `Section` | Rail section: label (with a small accent square) on the left, content on the right, heavy rule on top |
 | `Entry` | Full list entry: numeral + year in the rail, then title, body, tags, links. `stacked` drops the rail for use inside a `Section` |
 | `ProjectEntry`, `PublicationEntry` | Thin wrappers that map a project or publication onto `Entry` |
 | `Row` | Compact row: title, year on the right, one line of description, hairline |
@@ -103,7 +103,7 @@ Sizes use `clamp()`, so the same markup works from phone to desktop.
 
 ### Links and interaction
 
-- Links are underlined by default (1px, 4px offset); hover thickens the line to 2px. Add `no-underline` only where a link is obviously a link (the nav)
+- Links are underlined by default (1px, 4px offset) in the accent, while the text keeps its own colour; hover thickens the line to 2px. Add `no-underline` only where a link is obviously a link (the nav), and `decoration-current` for links on the accent fill (the footer)
 - External links open in a new tab and end with `↗`; internal ones end with `→`; downloads with `↓`
 - Hover styles are gated behind `@media (hover: hover) and (pointer: fine)`
 - The one pressable non-link (the theme toggle) uses `.pressable`: `scale(0.97)` on `:active`, 160ms

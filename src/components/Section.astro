@@ -1,7 +1,8 @@
 ---
 // A page section in the left-rail layout: a small uppercase label in a fixed
 // 200px column, the content beside it, and a heavy rule on top. On narrow
-// screens the content sits under the label.
+// screens the content sits under the label. The label carries a small accent
+// square, the same mark as the logo.
 interface Props {
   label: string;
   /** Anchor target, for in-page links. */
@@ -12,7 +13,10 @@ const { label, id } = Astro.props;
 ---
 
 <section id={id} class="rail scroll-mt-6 border-t-2 border-ink pt-7 pb-16">
-  <h2 class="label rail-label">{label}</h2>
+  <h2 class="label rail-label flex items-baseline gap-2.5">
+    <span class="size-2 shrink-0 bg-accent" aria-hidden="true"></span>
+    {label}
+  </h2>
   <div class="rail-body">
     <slot />
   </div>

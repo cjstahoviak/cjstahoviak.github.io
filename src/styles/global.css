@@ -22,8 +22,9 @@
      4.8:1 in both themes, so this value never changes with the theme. */
   --color-accent: #D43A12;
   --color-on-accent: #FFFFFF;
-  /* Accent as a text colour. Only ever used at display sizes (the entry
-     numerals), where 4.1:1 on paper clears the 3:1 large-text bar. */
+  /* Accent drawn on the page itself: the entry numerals and the thin marks
+     (link underlines, list bullets). 4.1:1 on paper clears the 3:1 bar for
+     large text and graphics, so never set small text in it. */
   --color-accent-ink: #D43A12;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -60,13 +61,16 @@ html.dark {
     color: var(--color-ink);
   }
 
-  /* Links are underlined everywhere by default; hover thickens the line.
-     Add `no-underline` for links that are obviously links (the nav). */
+  /* Links are underlined everywhere by default, in the accent; the text
+     keeps its own colour. Hover thickens the line. Add `no-underline` for
+     links that are obviously links (the nav), and `decoration-current` for
+     links on the accent fill (the footer). */
   a {
     color: inherit;
     text-decoration-line: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 4px;
+    text-decoration-color: var(--color-accent-ink);
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -322,7 +326,7 @@ html.dark .prose .astro-code span {
 .prose ul { list-style: disc; }
 .prose ol { list-style: decimal; }
 .prose li { margin-bottom: 0.5em; }
-.prose li::marker { color: var(--color-muted); }
+.prose li::marker { color: var(--color-accent-ink); }
 .prose blockquote {
   border-left: 2px solid var(--color-ink);
   padding-left: 1.25em;
