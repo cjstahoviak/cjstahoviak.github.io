@@ -85,18 +85,6 @@ const facts = [
       <Facts items={facts} />
     </div>
 
-    <!-- Projects (data: src/data/projects.ts) -->
-    <Section label="Projects">
-      {
-        projects.map((project) => (
-          <Row title={project.title} aside={project.year}>
-            <p>{project.featured?.description ?? project.description}</p>
-          </Row>
-        ))
-      }
-      <a href="/projects" class="action">All projects →</a>
-    </Section>
-
     <!-- Publications (data: src/data/publications.ts) -->
     <Section label="Publications" id="publications">
       {
@@ -115,6 +103,18 @@ const facts = [
         ))
       }
       <a href="/publications" class="action">All publications →</a>
+    </Section>
+
+    <!-- Projects (data: src/data/projects.ts) -->
+    <Section label="Projects">
+      {
+        projects.map((project) => (
+          <Row title={project.title} aside={project.year}>
+            <p>{project.featured?.description ?? project.description}</p>
+          </Row>
+        ))
+      }
+      <a href="/projects" class="action">All projects →</a>
     </Section>
   </div>
 </BaseLayout>
