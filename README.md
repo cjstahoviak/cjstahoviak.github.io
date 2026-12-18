@@ -53,7 +53,7 @@ src/
 │   ├── ja.astro
 │   └── blog/
 └── styles/         # Global CSS + Tailwind theme
-public/             # Static assets (favicon, archived 2025 site)
+public/             # Static assets (favicon)
 ```
 
 To change what the site says, edit the files in `src/data/`. To change how it

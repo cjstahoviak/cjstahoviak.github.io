@@ -158,7 +158,6 @@ src/
 └── styles/
     └── global.css          # Tailwind v4 @theme tokens, type and layout styles, prose
 public/
-├── archive/2025/       # The 2025 version of the site, linked from the footer
 └── favicon.svg         # Accent square with a geometric "C"
 ```
 

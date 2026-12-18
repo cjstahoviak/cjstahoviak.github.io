@@ -53,8 +53,3 @@ export const linkTree: LinkItem[] = [
   { label: "Strava", href: "https://www.strava.com/athletes/198820895" },
   { label: "Vivino", href: "https://www.vivino.com/users/calvin.stahoviak" },
 ];
-
-/** Earlier versions of this site, kept online under /archive. */
-export const archives: LinkItem[] = [
-  { label: "2025", href: "/archive/2025/index.html" },
-];

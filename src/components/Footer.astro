@@ -1,7 +1,7 @@
 ---
 // Site footer: the one solid block of accent colour on each page. The
 // defaults describe the English site; /ja passes its own heading and links.
-import { profile, social, archives } from '../data/profile';
+import { profile, social } from '../data/profile';
 import type { LinkItem } from '../data/profile';
 
 interface Props {
@@ -10,8 +10,6 @@ interface Props {
   links?: LinkItem[];
   /** Small print after the copyright. Defaults to the location. */
   note?: string;
-  /** Link the archived versions of the site. English pages only. */
-  showArchives?: boolean;
 }
 
 const {
@@ -23,7 +21,6 @@ const {
     { label: 'Resume', href: '/resume' },
   ],
   note = profile.location,
-  showArchives = true,
 } = Astro.props;
 
 const year = new Date().getFullYear();
@@ -62,15 +59,6 @@ const isExternal = (href: string) => href.startsWith('http');
       <span>&copy; {year} {profile.name}</span>
       <span aria-hidden="true">&middot;</span>
       <span>{note}</span>
-      {
-        showArchives &&
-          archives.map(({ label, href }) => (
-            <>
-              <span aria-hidden="true">&middot;</span>
-              <a href={href}>{label} archive</a>
-            </>
-          ))
-      }
     </p>
   </div>
 </footer>
