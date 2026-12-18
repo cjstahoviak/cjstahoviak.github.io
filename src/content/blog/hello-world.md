@@ -22,6 +22,5 @@ I need to wrap this up sooner than later so I don't stay up all night again. I l
 I play music almost all the time during the day. I'm always a little proud of myself when I have the most minutes listened on my Spotify wrapped compared to my friends. I also have a habit of keeping songs on repeat for long periods of time which I find people either appreciate or get annoyed with quickly. On that note, I think I'll put a song at the bottom of these notes of whatever was playing for the duration that I wrote.
 
 Johnnie Frierson - "Heavenly Father, You've Been Good" 
-(https://www.youtube.com/watch?v=KPS0Wi7fphE)
 
 (I think it would be fun to have a audio button to listen while reading. Maybe I'll add that for the next one.)
