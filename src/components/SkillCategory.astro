@@ -1,6 +1,8 @@
 ---
 // A labelled group of skills, set as a comma-separated line of text rather
 // than a row of tag chips.
+import Emphasis from './Emphasis.astro';
+
 interface Props {
   title: string;
   skills: string[];
@@ -12,7 +14,7 @@ const { title, skills } = Astro.props;
 <div class="border-t border-ink pt-3">
   <h3 class="label mb-2 text-muted">{title}</h3>
   <ul class="leading-[1.7]">
-    {skills.map((skill) => <li>{skill}</li>)}
+    {skills.map((skill) => <li><Emphasis text={skill} /></li>)}
   </ul>
 </div>
 

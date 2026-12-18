@@ -1,0 +1,14 @@
+---
+// Renders a line of copy, setting any **marked** phrase in semibold. The
+// markers live in the data files, so which phrases stand out is a content
+// decision and how they look is decided here.
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+// Splitting on a capturing group leaves the marked phrases at odd indexes.
+const parts = text.split(/\*\*(.+?)\*\*/g);
+---
+
+{parts.map((part, i) => (i % 2 ? <strong class="font-semibold">{part}</strong> : part))}

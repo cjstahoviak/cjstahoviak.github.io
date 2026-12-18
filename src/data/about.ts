@@ -1,6 +1,9 @@
 // Single source of truth for the About page: skills, experience, education
 // and awards. about.astro is layout only, so revising any of this never means
 // touching markup. Keep the wording in step with the resume.
+//
+// Wrap a phrase in **double asterisks** to make it stand out (skills and
+// bullet points). Keep it to the few things a skimming reader must catch.
 
 export interface SkillGroup {
   title: string;
@@ -25,10 +28,10 @@ export const skills: SkillGroup[] = [
   {
     title: "Languages",
     skills: [
-      "C++",
-      "CUDA",
+      "**C++**",
+      "**CUDA**",
       "C",
-      "Python",
+      "**Python**",
       "Bash",
       "MATLAB",
       "Java",
@@ -40,19 +43,19 @@ export const skills: SkillGroup[] = [
   {
     title: "Robotics",
     skills: [
-      "ROS / ROS 2",
+      "**ROS / ROS 2**",
       "MoveIt",
       "Nav2",
       "RViz",
       "rqt",
       "Foxglove",
-      "MuJoCo",
-      "Gazebo",
+      "**MuJoCo**",
+      "**Gazebo**",
       "Isaac Sim/Lab",
       "URDF",
       "SLAM",
       "Kalman Filtering",
-      "Admittance/Impedance Control",
+      "**Admittance/Impedance Control**",
       "Occupancy Mapping",
       "Motion Planning",
     ],
@@ -60,12 +63,12 @@ export const skills: SkillGroup[] = [
   {
     title: "Machine Learning",
     skills: [
-      "PyTorch",
-      "JAX/Brax",
+      "**PyTorch**",
+      "**JAX/Brax**",
       "TensorFlow",
       "ONNX",
       "TensorRT",
-      "YOLO",
+      "**YOLO**",
       "scikit-learn",
       "Gymnasium",
       "Stable-Baselines3",
@@ -76,20 +79,20 @@ export const skills: SkillGroup[] = [
       "Matplotlib",
       "Jupyter",
       "RAG",
-      "Reinforcement Learning",
+      "**Reinforcement Learning**",
     ],
   },
   {
     title: "Computer Vision",
     skills: [
-      "OpenCV",
+      "**OpenCV**",
       "PCL",
       "MediaPipe",
       "Tesseract",
       "EasyOCR",
-      "Object Detection & Tracking",
-      "Segmentation",
-      "OCR",
+      "**Object Detection & Tracking**",
+      "**Segmentation**",
+      "**OCR**",
       "Camera Calibration",
       "Point Cloud Processing",
       "OpenGL",
@@ -101,8 +104,8 @@ export const skills: SkillGroup[] = [
       "RGBD Sensors",
       "Intel RealSense",
       "AprilTag",
-      "Mobile Robot Platforms",
-      "Robotic Manipulators",
+      "**Mobile Robot Platforms**",
+      "**Robotic Manipulators**",
       "Low-Level Sensor I/O",
     ],
   },
@@ -113,16 +116,16 @@ export const skills: SkillGroup[] = [
       "Conda",
       "Podman",
       "CMake",
-      "CI/CD Pipelines",
+      "**CI/CD Pipelines**",
       "GitHub Actions",
-      "Linux",
+      "**Linux**",
       "VS Code",
       "Simulink",
       "SolidWorks",
       "SLURM",
       "LaTeX",
       "Claude Code",
-      "Agentic AI Coordination",
+      "**Agentic AI Coordination**",
       "Firebase",
       "Flutter",
     ],
@@ -137,11 +140,11 @@ export const experience: CareerEntry[] = [
     date: "Aug. 2026 — Present",
     location: "Albuquerque, NM",
     items: [
-      "Own computer vision for robotic automated assembly: multi-camera segmentation, tracking, and OCR of small objects (C++, OpenCV, ROS 2, NATS).",
-      "Build the Gazebo simulation of a dual-arm robot driven by a tool-calling LLM agent (ROS 2): arm control, simulated cameras, and PSYONIC Ability Hands; helped port the perception pipeline.",
-      "Train deep reinforcement learning policies for quadrotor tracking, hovering, and intercept in MuJoCo (PyTorch, JAX/Brax); substantially extended the team's fast NumPy simulator.",
-      "Extend a black-box evaluation pipeline for vision models with new synthetic data generation, experiments, and metrics, including sensitivity to adversarial patterns; write model-comparison reports.",
-      "Secured $15K in internal funding to lead a time-series forecasting project using the TimesFM foundation model.",
+      "Own **computer vision for robotic automated assembly**: multi-camera segmentation, tracking, and OCR of small objects (C++, OpenCV, ROS 2, NATS).",
+      "Build the Gazebo simulation of a **dual-arm robot driven by a tool-calling LLM agent** (ROS 2): arm control, simulated cameras, and PSYONIC Ability Hands; helped port the perception pipeline.",
+      "Train **deep reinforcement learning policies** for quadrotor tracking, hovering, and intercept in MuJoCo (PyTorch, JAX/Brax); substantially extended the team's fast NumPy simulator.",
+      "Extend a **black-box evaluation pipeline for vision models** with new synthetic data generation, experiments, and metrics, including sensitivity to adversarial patterns; write model-comparison reports.",
+      "**Secured $15K in internal funding** to lead a time-series forecasting project using the TimesFM foundation model.",
     ],
   },
   {
@@ -150,9 +153,9 @@ export const experience: CareerEntry[] = [
     date: "June 2024 — Aug. 2026",
     location: "Albuquerque, NM",
     items: [
-      "Built an outdoor hand-sign recognition benchmark on a quadruped robot (ROS 2, PyTorch, YOLO); showed distance matters more than viewing angle, and large pretrained models don't reliably beat task-specific ones.",
-      "Developed a physics-informed neural network (PyTorch) that rapidly identifies the linear and rotational constraints on an object's motion for robotic manipulation, with under 1° of error on three real mechanisms.",
-      "Developed a computer vision pipeline that tracks small objects across multiple video feeds simultaneously and reads them with OCR (OpenCV, ROS 2, C++).",
+      "Built an **outdoor hand-sign recognition benchmark on a quadruped robot** (ROS 2, PyTorch, YOLO); showed distance matters more than viewing angle, and large pretrained models don't reliably beat task-specific ones.",
+      "Developed a **physics-informed neural network** (PyTorch) that rapidly identifies the linear and rotational constraints on an object's motion for robotic manipulation, with **under 1° of error** on three real mechanisms.",
+      "Developed a computer vision pipeline that **tracks small objects across multiple video feeds** simultaneously and reads them with OCR (OpenCV, ROS 2, C++).",
     ],
   },
   {
@@ -161,9 +164,9 @@ export const experience: CareerEntry[] = [
     date: "Aug. 2023 — Dec. 2025",
     location: "Albuquerque, NM",
     items: [
-      "Built two mobile manipulators and their ROS 2 stack (C++, Python); developed dynamic admittance control and coordinated planning for grasp-free transport, beating static-admittance and position baselines in hardware.",
+      "Built **two mobile manipulators and their ROS 2 stack** (C++, Python); developed **dynamic admittance control and coordinated planning** for grasp-free transport, beating static-admittance and position baselines in hardware.",
       "Development spanned mechanical prototyping and assembly, manipulator integration, SLAM-based localization, and pose-estimation pipelines.",
-      "Led two undergraduate researchers (roadmap, tasks, milestones), both co-authors on the resulting paper.",
+      "**Led two undergraduate researchers** (roadmap, tasks, milestones), both co-authors on the resulting paper.",
     ],
   },
   {
@@ -172,8 +175,8 @@ export const experience: CareerEntry[] = [
     date: "Apr. 2019 — Aug. 2022",
     location: "Albuquerque, NM",
     items: [
-      "Implemented low-level PID control for skid-steer mobile robots using MATLAB, Arduino, and Raspberry Pi, integrated with ROS.",
-      "Developed a novel RGBD-based detection, segmentation, and localization ROS package in C++ with custom CUDA kernels, custom YOLO models trained on curated datasets, OpenCV filters, and custom ROS messaging, estimating object centroids faster than the camera's 30 Hz frame rate on a single GPU; it supported two papers.",
+      "Implemented **low-level PID control for skid-steer mobile robots** using MATLAB, Arduino, and Raspberry Pi, integrated with ROS.",
+      "Developed a novel **RGBD-based detection, segmentation, and localization ROS package** in C++ with **custom CUDA kernels**, custom YOLO models trained on curated datasets, OpenCV filters, and custom ROS messaging, estimating object centroids faster than the camera's 30 Hz frame rate on a single GPU; it supported two papers.",
     ],
   },
 ];
@@ -186,7 +189,7 @@ export const education: CareerEntry[] = [
     date: "Aug. 2023 — Dec. 2025",
     location: "Albuquerque, NM",
     items: [
-      "Thesis (awarded distinction): Dynamic Admittance Parameterization for Non-Prehensile Multi-Robot Transport with Optimal Coordinated Planning",
+      "**Thesis (awarded distinction)**: Dynamic Admittance Parameterization for Non-Prehensile Multi-Robot Transport with Optimal Coordinated Planning",
       "Coursework: Machine Learning, Advanced ML, Deep Reinforcement Learning, Controls, Parallel Processing, High Performance Computing",
     ],
   },
@@ -197,7 +200,7 @@ export const education: CareerEntry[] = [
     location: "Albuquerque, NM",
     items: [
       "Core coursework in Data Structures & Algorithms, Design of Large Programs, Computer Logic Design, and Data Organization.",
-      "Studied abroad at Akita International University, Akita, Japan (Fall 2022).",
+      "Studied abroad at **Akita International University, Akita, Japan** (Fall 2022).",
     ],
   },
 ];

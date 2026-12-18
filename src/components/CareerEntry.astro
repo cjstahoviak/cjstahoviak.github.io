@@ -1,6 +1,8 @@
 ---
 // One job or degree: title with its dates set against it, the organisation
 // and place underneath, then the bullet points.
+import Emphasis from './Emphasis.astro';
+
 interface Props {
   title: string;
   subtitle: string;
@@ -24,7 +26,7 @@ const { title, subtitle, date, location, items } = Astro.props;
     items && items.length > 0 && (
       <ul class="mt-3.5 flex max-w-[46rem] list-disc flex-col gap-2 pl-5 marker:text-accent-ink">
         {items.map((item) => (
-          <li>{item}</li>
+          <li><Emphasis text={item} /></li>
         ))}
       </ul>
     )

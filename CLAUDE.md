@@ -97,7 +97,8 @@ Sizes use `clamp()`, so the same markup works from phone to desktop.
 | `Row` | Compact row: title, year on the right, one line of description, hairline |
 | `CareerEntry` | One job or degree with its bullet points |
 | `SkillCategory` | Labelled, comma-separated list of skills |
-| `Facts` | Grid of label/value pairs, each under a thin rule |
+| `Facts` | Grid of label/value pairs, each under a thin rule. A column can stack related facts (employer over role) |
+| `Emphasis` | Renders a line of copy with any `**marked**` phrase in semibold. Used for skills and bullet points; the markers live in `src/data/about.ts` |
 | `Navigation`, `Footer` | Site chrome. Both take props so `/ja` can reuse them with Japanese labels |
 | `ThemeToggle` | Light/dark button |
 
