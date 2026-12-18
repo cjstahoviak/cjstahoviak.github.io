@@ -1,70 +1,146 @@
 ---
-// Unfolds its content like a sheet of paper when the page opens. The sheet
-// starts with its four corners folded in along 45° creases; they open
-// outward one after another, like petals, leaving square corners. CSS only.
+// Unfolds its content like a sheet of paper when the page opens. CSS only.
 //
-// The sheet is made of copies of the content (a centre piece and one flap
-// per corner), shown only while the animation runs. When it ends they are
-// hidden and the real content takes their place, so what the reader selects,
-// and what a screen reader meets, is never a copy. With reduced motion the
-// copies are never shown.
+// The sheet arrives as a small folded packet in the middle and opens in
+// three steps, each the reverse of a fold:
+//   1. the packet's top and bottom open up and down,
+//   2. its left and right sides open outward,
+//   3. the four corners, folded in on 45° creases, open one after another.
+//
+// How it is drawn. Every moving piece is a "window": a box with hidden
+// overflow that shows its own part of a full-size "layer". A layer is a
+// picture of the whole sheet in one of its folded states:
+//   - state A: the content with its four corners folded in,
+//   - state B: state A with its left and right sides folded over the middle,
+//   - blank:   the back of the paper.
+// A piece turns about its crease in 3D. Until it is edge-on the reader sees
+// its back (a blank layer); after that, its printed side. Nothing printed
+// is ever drawn underneath a cover: where two layers share an antialiased
+// edge, the lower one shows through as a faint line.
+//
+// The layers hold copies of the content, shown only while the animation
+// runs. When it ends they are hidden and the real content takes their place,
+// so what the reader selects, and what a screen reader meets, is never a
+// copy. With reduced motion the copies are never shown.
 const html = await Astro.slots.render('default');
 // The copies are decoration: no second <h1>, no repeated alt text.
 const copy = html
   .replace(/<(\/?)h1\b/g, '<$1div')
   .replace(/\salt="[^"]*"/g, ' alt=""');
-// Clockwise from the top left, which is the order they open in.
+
+const div = (cls: string, inner = '', style = '') =>
+  `<div class="${cls}"${style && ` style="${style}"`}>${inner}</div>`;
+
+// Clockwise from the top left, which is the order the corners open in.
 const corners = ['tl', 'tr', 'br', 'bl'];
+
+// The back of the paper; the same as the cover of a turning piece; and the
+// tint over a piece's printed side while it is still tilted.
+const blank = div('unfold-layer unfold-blank');
+const back = div('unfold-layer unfold-blank unfold-back');
+const shade = div('unfold-layer unfold-hexagon unfold-shade');
+
+// State A: the content with its corners cut off, and a plate where each
+// folded corner lies.
+const plates = corners
+  .map((c, i) => div(`unfold-plate unfold-plate-${c}`, '', `--i: ${i}`))
+  .join('');
+const printed = div('unfold-layer unfold-copy', copy);
+const stateA = div(
+  'unfold-layer',
+  div('unfold-layer unfold-hexagon', printed) + plates
+);
+
+// State B: state A with the backs of its two folded sides lying on it. Only
+// ever seen through a window onto the middle half. State A is cut down to
+// the hourglass the folded sides leave uncovered.
+const stateB = div(
+  'unfold-layer',
+  div('unfold-layer unfold-hourglass', stateA) +
+    div('unfold-window unfold-folded-l', blank) +
+    div('unfold-window unfold-folded-r', blank) +
+    div('unfold-seam')
+);
+
+// The printed side of a turning piece, drawn only once it faces the reader.
+const front = (inner: string) => div('unfold-layer unfold-front', inner);
+
+const turning = 'unfold-window unfold-turn';
+const flaps = corners.map((c, i) =>
+  div(
+    `${turning} unfold-flap unfold-flap-${c}`,
+    front(printed) +
+      div('unfold-fill unfold-shade') +
+      div('unfold-fill unfold-blank unfold-back'),
+    `--i: ${i}`
+  )
+);
+const sides = ['l', 'r'].map((side) =>
+  div(
+    `${turning} unfold-side unfold-side-${side}`,
+    front(stateA) + shade + back
+  )
+);
+const bands = ['t', 'b'].map((band) =>
+  div(
+    `${turning} unfold-packet unfold-packet-${band}`,
+    front(stateB) + shade + back
+  )
+);
+const middle = div(
+  'unfold-window unfold-packet unfold-packet-m',
+  stateB + div('unfold-fill unfold-blank unfold-cover')
+);
+
+// Painted in this order, so each step's pieces lie over the one after it.
+const sheet = [
+  div('unfold-layer unfold-base', stateA),
+  div('unfold-seam unfold-seam-live'),
+  ...flaps,
+  ...sides,
+  middle,
+  ...bands,
+].join('');
 ---
 
 <div class="unfold">
   <div class="unfold-content"><Fragment set:html={html} /></div>
-  <div class="unfold-sheet" aria-hidden="true" inert>
-    <div class="unfold-centre">
-      <div class="unfold-copy" set:html={copy} />
-    </div>
-    {
-      corners.map((corner, i) => (
-        <div
-          class={`unfold-plate unfold-plate-${corner}`}
-          style={`--i: ${i}`}
-        />
-      ))
-    }
-    {
-      corners.map((corner, i) => (
-        <div class={`unfold-flap unfold-${corner}`} style={`--i: ${i}`}>
-          <div class="unfold-copy" set:html={copy} />
-        </div>
-      ))
-    }
-  </div>
+  <div class="unfold-sheet" aria-hidden="true" inert set:html={sheet} />
 </div>
 
-<style>
+<style is:global>
+  /* Global, because the sheet's markup is built as a string and scoped
+     styles would not reach it. Every class here starts with `unfold-`. */
   .unfold {
     position: relative;
-    /* One flap's turn, and the wait before the next one starts. */
-    --unfold-time: 600ms;
-    --unfold-step: 85ms;
-    --unfold-total: calc(var(--unfold-time) + 3 * var(--unfold-step));
+    /* Step 1, step 2, then one corner's turn and the wait between corners. */
+    --unfold-t1: 240ms;
+    --unfold-t2: 280ms;
+    --unfold-t3: 460ms;
+    --unfold-step: 60ms;
+    /* When steps 2 and 3 begin, and when it is all over. */
+    --unfold-at2: var(--unfold-t1);
+    --unfold-at3: calc(var(--unfold-t1) + var(--unfold-t2));
+    --unfold-total: calc(
+      var(--unfold-at3) + var(--unfold-t3) + 3 * var(--unfold-step)
+    );
   }
 
-  /* The real content stays hidden until the flaps have landed. */
+  /* The real content stays hidden until the sheet is fully open. */
   .unfold-content {
     animation: unfold-show 1ms linear var(--unfold-total) both;
   }
 
-  /* The sheet sits exactly over the content. It is a size container so the
-     flaps can be sized from its width and height. */
+  /* The sheet sits exactly over the content. It is a size container, so
+     every piece can be placed and sized from its width and height. */
   .unfold-sheet {
     position: absolute;
     inset: 0;
     pointer-events: none;
     container-type: size;
     perspective: 75rem;
-    /* A flap's two short sides: half the sheet's shorter side, so the flaps
-       from neighbouring corners meet without overlapping. */
+    /* A corner flap's two short sides: half the sheet's shorter side, so
+       flaps from neighbouring corners meet without overlapping. */
     --flap: min(50cqw, 50cqh);
     /* The back of the paper: a shade darker than the page. */
     --unfold-back: color-mix(
@@ -72,34 +148,47 @@ const corners = ['tl', 'tr', 'br', 'bl'];
       var(--color-line) 65%,
       var(--color-paper)
     );
-    /* The sheet grows a touch as it opens, then gives way to the content. */
+    /* It fades in small and grows as it opens, then gives way. */
     animation:
-      unfold-open var(--unfold-total) var(--ease-out) both,
+      unfold-arrive var(--unfold-total) var(--ease-out) both,
       unfold-hide 1ms linear var(--unfold-total) forwards;
   }
 
-  /* Every piece is a window onto a full-size copy of the content. */
-  .unfold-copy {
+  /* ── Layers and windows ── */
+
+  /* A layer is the size of the sheet. */
+  .unfold-layer {
     position: absolute;
+    top: 0;
+    left: 0;
     width: 100cqw;
     height: 100cqh;
   }
 
-  /* A faint tint over every piece, so the sheet's outline shows against the
-     page: cut corners at first, square ones as the flaps open. It fades as
-     the sheet settles into the page. */
-  .unfold-copy::after {
-    content: '';
+  /* A window is placed with --x, --y, --w, --h (measured on the sheet), and
+     shifts its layers back so they stay lined up with the sheet. */
+  .unfold-window {
     position: absolute;
-    inset: 0;
-    background-color: var(--color-ink);
-    animation: unfold-tint var(--unfold-total) linear both;
+    top: var(--y);
+    left: var(--x);
+    width: var(--w);
+    height: var(--h);
+    overflow: hidden;
+  }
+  .unfold-window > .unfold-layer {
+    top: calc(-1 * var(--y));
+    left: calc(-1 * var(--x));
   }
 
-  /* The sheet with its four corners cut off along the creases. */
-  .unfold-centre {
+  /* Fills its window instead. */
+  .unfold-fill {
     position: absolute;
     inset: 0;
+  }
+
+  /* The sheet with its four corners cut off along the 45° creases. */
+  .unfold-hexagon,
+  .unfold-layer.unfold-blank {
     clip-path: polygon(
       var(--flap) 0,
       calc(100% - var(--flap)) 0,
@@ -111,84 +200,34 @@ const corners = ['tl', 'tr', 'br', 'bl'];
       0 var(--flap)
     );
   }
-  .unfold-centre .unfold-copy {
-    inset: 0;
+  .unfold-blank {
+    background-color: var(--unfold-back);
   }
 
-  /* A corner flap: a right-angled triangle in a square box. Its crease is
-     the box's diagonal, which passes through the box's centre, so turning
-     the box about that diagonal folds the triangle over the crease. --ax and
-     --ay give the crease's direction, --dir which way round lifts the flap
-     towards the reader. */
-  .unfold-flap {
+  /* A faint tint over the printed side, so the sheet's outline shows
+     against the page. It fades as the sheet settles into the page. */
+  .unfold-copy::after {
+    content: '';
     position: absolute;
-    width: var(--flap);
-    height: var(--flap);
-    overflow: hidden;
-    animation: unfold-flap var(--unfold-time) linear
-      calc(var(--i) * var(--unfold-step)) both;
-  }
-  .unfold-tl {
-    top: 0;
-    left: 0;
-    clip-path: polygon(0 0, 100% 0, 0 100%);
-    --ax: 1;
-    --ay: -1;
-    --dir: -1;
-  }
-  .unfold-tr {
-    top: 0;
-    right: 0;
-    clip-path: polygon(0 0, 100% 0, 100% 100%);
-    --ax: 1;
-    --ay: 1;
-    --dir: -1;
-  }
-  .unfold-br {
-    right: 0;
-    bottom: 0;
-    clip-path: polygon(100% 0, 100% 100%, 0 100%);
-    --ax: 1;
-    --ay: -1;
-    --dir: 1;
-  }
-  .unfold-bl {
-    bottom: 0;
-    left: 0;
-    clip-path: polygon(0 0, 100% 100%, 0 100%);
-    --ax: 1;
-    --ay: 1;
-    --dir: 1;
-  }
-  /* Pin each flap's copy to the sheet's matching corner. */
-  .unfold-tl .unfold-copy,
-  .unfold-tr .unfold-copy {
-    top: 0;
-  }
-  .unfold-bl .unfold-copy,
-  .unfold-br .unfold-copy {
-    bottom: 0;
-  }
-  .unfold-tl .unfold-copy,
-  .unfold-bl .unfold-copy {
-    left: 0;
-  }
-  .unfold-tr .unfold-copy,
-  .unfold-br .unfold-copy {
-    right: 0;
+    inset: 0;
+    background-color: var(--color-ink);
+    animation: unfold-tint var(--unfold-total) linear both;
   }
 
-  /* A plate in the paper's back colour under each folded flap, a pixel
-     larger than the flap on the sides where it meets its neighbour. Two
-     folded flaps meet edge to edge, and without it the content underneath
-     shows through the hairline between them. It goes as its flap lifts. */
+  /* A folded corner, seen lying on the sheet: a plate in the paper's back
+     colour, a pixel larger than the flap on the sides where it meets its
+     neighbour so no hairline shows between two of them. It goes as its
+     flap lifts. */
   .unfold-plate {
     position: absolute;
     width: calc(var(--flap) + 1px);
     height: calc(var(--flap) + 1px);
     background-color: var(--unfold-back);
     animation: unfold-hide 1ms linear
-      calc(var(--i) * var(--unfold-step) + var(--unfold-time) * 0.15)
+      calc(
+        var(--unfold-at3) + var(--i) * var(--unfold-step) +
+          var(--unfold-t3) * 0.15
+      )
       forwards;
   }
   .unfold-plate-tl {
@@ -218,35 +257,210 @@ const corners = ['tl', 'tr', 'br', 'bl'];
     clip-path: polygon(0 0, 100% 0, 100% 100%, var(--flap) 100%, 0 1px);
   }
 
-  /* The back of the flap: plain paper, a shade darker than the page. It
-     covers the flap until the flap is edge-on, then
-     vanishes, so the reader sees the back and then the printed side. */
-  .unfold-flap::after {
-    content: '';
+  /* The backs of the two sides, folded over the middle: each is the blank
+     sheet mirrored in its crease. */
+  .unfold-folded-l {
+    --x: 25cqw;
+    --y: 0px;
+    --w: 25cqw;
+    --h: 100cqh;
+  }
+  .unfold-folded-r {
+    --x: 50cqw;
+    --y: 0px;
+    --w: 25cqw;
+    --h: 100cqh;
+  }
+  .unfold-folded-l > .unfold-blank {
+    transform: scaleX(-1);
+    transform-origin: 25cqw 0;
+  }
+  .unfold-folded-r > .unfold-blank {
+    transform: scaleX(-1);
+    transform-origin: 75cqw 0;
+  }
+
+  /* What the folded sides leave uncovered: a triangle hanging from the top
+     edge and one standing on the bottom edge, each a flap deep. */
+  .unfold-hourglass {
+    clip-path: polygon(
+      calc(50% - var(--flap)) 0,
+      calc(50% + var(--flap)) 0,
+      50% var(--flap),
+      50% calc(100% - var(--flap)),
+      calc(50% + var(--flap)) 100%,
+      calc(50% - var(--flap)) 100%,
+      50% calc(100% - var(--flap)),
+      50% var(--flap)
+    );
+  }
+
+  /* Where the two folded sides meet down the middle, a strip in the back
+     colour hides the hairline between them. On a sheet wider than it is
+     tall they meet at a point, and the strip has no height. */
+  .unfold-seam {
     position: absolute;
-    inset: 0;
-    z-index: 2;
+    top: var(--flap);
+    bottom: var(--flap);
+    left: calc(50cqw - 1px);
+    width: 2px;
     background-color: var(--unfold-back);
-    animation: unfold-back var(--unfold-time) linear
-      calc(var(--i) * var(--unfold-step)) both;
+  }
+
+  /* ── Turning pieces ──
+     A piece turns half a turn about its crease, from folded flat to open.
+     --ax and --ay give the crease's direction, --dir which way round lifts
+     the piece towards the reader. --at is when it starts, --dur how long it
+     takes, --from and --until when it is on show at all. --turn names the
+     keyframes that pace it. */
+  .unfold-turn {
+    --turn: unfold-turn;
+    --from: 0ms;
+    --until: var(--unfold-total);
+    animation:
+      var(--turn) var(--dur) linear var(--at) both,
+      unfold-show 1ms linear var(--from) both,
+      unfold-hide 1ms linear var(--until) forwards;
+  }
+
+  /* The piece's back covers it until it is edge-on, then vanishes, and its
+     printed side appears at the same moment. */
+  .unfold-back {
+    z-index: 2;
+    animation: unfold-back var(--dur) linear var(--at) both;
+  }
+  .unfold-front {
+    animation: unfold-front var(--dur) linear var(--at) both;
   }
 
   /* The printed side is tinted while it is still tilted. Ink is dark on the
      light page and light on the dark one, so it shows in both themes. */
-  .unfold-flap::before {
-    content: '';
-    position: absolute;
-    inset: 0;
+  .unfold-shade {
     z-index: 1;
     background-color: var(--color-ink);
-    animation: unfold-shade var(--unfold-time) linear
-      calc(var(--i) * var(--unfold-step)) both;
+    animation: unfold-shade var(--dur) linear var(--at) both;
   }
 
-  /* Folded flat (half a turn), edge-on at 45% of the time, then open. The
-     two curves meet at the same speed, so the flap accelerates off the sheet
-     and settles into place. */
-  @keyframes unfold-flap {
+  /* Step 1: the packet. Its middle stays put; the top and bottom bands,
+     folded over it, open up and down. The middle starts under a blank cover
+     that hides the line where the two folded bands meet. */
+  .unfold-packet {
+    --x: 25cqw;
+    --w: 50cqw;
+    --h: 25cqh;
+    --turn: unfold-pass;
+    --at: 0ms;
+    --dur: var(--unfold-t1);
+    --until: var(--unfold-at2);
+    --ax: 1;
+    --ay: 0;
+  }
+  .unfold-packet-m {
+    --y: 25cqh;
+    --h: 50cqh;
+    animation: unfold-hide 1ms linear var(--unfold-at2) forwards;
+  }
+  .unfold-cover {
+    animation: unfold-hide 1ms linear calc(var(--unfold-t1) * 0.15) forwards;
+  }
+  .unfold-packet-t {
+    --y: 0px;
+    --dir: -1;
+    transform-origin: bottom;
+  }
+  .unfold-packet-b {
+    --y: 75cqh;
+    --dir: 1;
+    transform-origin: top;
+  }
+
+  /* Step 2: the two sides open outward. Meanwhile the base shows only its
+     middle half; it widens to the whole sheet when the sides have landed. */
+  .unfold-side {
+    --y: 0px;
+    --w: 25cqw;
+    --h: 100cqh;
+    --turn: unfold-pass;
+    --at: var(--unfold-at2);
+    --dur: var(--unfold-t2);
+    --from: var(--unfold-at2);
+    --until: var(--unfold-at3);
+    --ax: 0;
+    --ay: 1;
+  }
+  .unfold-side-l {
+    --x: 0px;
+    --dir: 1;
+    transform-origin: right;
+  }
+  .unfold-side-r {
+    --x: 75cqw;
+    --dir: -1;
+    transform-origin: left;
+  }
+  .unfold-base {
+    animation:
+      unfold-show 1ms linear var(--unfold-at2) both,
+      unfold-widen 1ms linear var(--unfold-at3) both,
+      unfold-hide 1ms linear var(--unfold-total) forwards;
+  }
+  .unfold-seam-live {
+    animation:
+      unfold-show 1ms linear var(--unfold-at2) both,
+      unfold-hide 1ms linear
+        calc(var(--unfold-at2) + var(--unfold-t2) * 0.15) forwards;
+  }
+
+  /* Step 3: the corners. A flap is a right-angled triangle in a square
+     window. Its crease is the window's diagonal, which passes through the
+     window's centre, so turning it about that diagonal folds the triangle
+     over the crease. */
+  .unfold-flap {
+    --w: var(--flap);
+    --h: var(--flap);
+    --at: calc(var(--unfold-at3) + var(--i) * var(--unfold-step));
+    --dur: var(--unfold-t3);
+    --from: var(--unfold-at3);
+  }
+  .unfold-flap-tl {
+    --x: 0px;
+    --y: 0px;
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+    --ax: 1;
+    --ay: -1;
+    --dir: -1;
+  }
+  .unfold-flap-tr {
+    --x: calc(100cqw - var(--flap));
+    --y: 0px;
+    clip-path: polygon(0 0, 100% 0, 100% 100%);
+    --ax: 1;
+    --ay: 1;
+    --dir: -1;
+  }
+  .unfold-flap-br {
+    --x: calc(100cqw - var(--flap));
+    --y: calc(100cqh - var(--flap));
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+    --ax: 1;
+    --ay: -1;
+    --dir: 1;
+  }
+  .unfold-flap-bl {
+    --x: 0px;
+    --y: calc(100cqh - var(--flap));
+    clip-path: polygon(0 0, 100% 100%, 0 100%);
+    --ax: 1;
+    --ay: 1;
+    --dir: 1;
+  }
+
+  /* ── Keyframes ── */
+
+  /* Folded flat (half a turn), edge-on at 45% of the time, then open. In
+     each pair the two curves meet at the same speed. A corner lifts off the
+     sheet, speeds up, and settles into place. */
+  @keyframes unfold-turn {
     0% {
       transform: rotate3d(
         var(--ax),
@@ -254,11 +468,32 @@ const corners = ['tl', 'tr', 'br', 'bl'];
         0,
         calc(var(--dir) * 180deg)
       );
-      animation-timing-function: cubic-bezier(0.4, 0, 0.8, 0.6);
+      animation-timing-function: cubic-bezier(0.3, 0.1, 0.75, 0.55);
     }
     45% {
       transform: rotate3d(var(--ax), var(--ay), 0, calc(var(--dir) * 90deg));
-      animation-timing-function: cubic-bezier(0.2, 0.49, 0.3, 1);
+      animation-timing-function: cubic-bezier(0.2, 0.44, 0.3, 1);
+    }
+    100% {
+      transform: rotate3d(var(--ax), var(--ay), 0, 0deg);
+    }
+  }
+
+  /* The same turn for the first two steps, which run on into the next one:
+     an even pace and a brisk landing, so the sheet never stops halfway. */
+  @keyframes unfold-pass {
+    0% {
+      transform: rotate3d(
+        var(--ax),
+        var(--ay),
+        0,
+        calc(var(--dir) * 180deg)
+      );
+      animation-timing-function: cubic-bezier(0.35, 0.15, 0.7, 0.7);
+    }
+    45% {
+      transform: rotate3d(var(--ax), var(--ay), 0, calc(var(--dir) * 90deg));
+      animation-timing-function: cubic-bezier(0.3, 0.367, 0.65, 0.9);
     }
     100% {
       transform: rotate3d(var(--ax), var(--ay), 0, 0deg);
@@ -276,6 +511,17 @@ const corners = ['tl', 'tr', 'br', 'bl'];
     }
   }
 
+  @keyframes unfold-front {
+    0%,
+    45% {
+      opacity: 0;
+    }
+    45.1%,
+    100% {
+      opacity: 1;
+    }
+  }
+
   @keyframes unfold-shade {
     0%,
     45% {
@@ -288,7 +534,7 @@ const corners = ['tl', 'tr', 'br', 'bl'];
 
   @keyframes unfold-tint {
     0%,
-    55% {
+    70% {
       opacity: 0.05;
     }
     100% {
@@ -296,12 +542,26 @@ const corners = ['tl', 'tr', 'br', 'bl'];
     }
   }
 
-  @keyframes unfold-open {
+  @keyframes unfold-arrive {
+    0% {
+      transform: scale(0.86);
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes unfold-widen {
     from {
-      transform: scale(0.975);
+      clip-path: inset(0 25%);
     }
     to {
-      transform: scale(1);
+      clip-path: inset(0 0);
     }
   }
 
@@ -314,7 +574,12 @@ const corners = ['tl', 'tr', 'br', 'bl'];
     }
   }
 
+  /* Hidden from halfway through its 1ms, not only at the very end: a time
+     sum such as 1200ms + 1ms can round to just short of the end, and a
+     keyframe that is only reached at the end would then never apply. The
+     half-millisecond before it lets the piece that takes over show first. */
   @keyframes unfold-hide {
+    50%,
     to {
       visibility: hidden;
     }
