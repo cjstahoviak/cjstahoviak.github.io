@@ -17,9 +17,8 @@ import { projects } from '../data/projects';
     />
 
     {
-      projects.map((project, i) => (
+      projects.map((project) => (
         <ProjectEntry
-          index={i + 1}
           title={project.title}
           description={project.description}
           year={project.year}
@@ -28,7 +27,8 @@ import { projects } from '../data/projects';
           demo={project.demo}
           code={project.code}
           paper={project.paper}
-          figure={project.figure}
+          image={project.image}
+          icon={project.icon}
         />
       ))
     }

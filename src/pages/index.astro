@@ -7,6 +7,7 @@ import Section from '../components/Section.astro';
 import Unfold from '../components/Unfold.astro';
 import Facts from '../components/Facts.astro';
 import Row from '../components/Row.astro';
+import Thumbnail from '../components/Thumbnail.astro';
 import calvinImg from '../assets/calvin_stahoviak.jpg';
 import { profile, bio, social } from '../data/profile';
 import { homeProjects } from '../data/projects';
@@ -56,7 +57,7 @@ const facts = [
             width={520}
             height={520}
             loading="eager"
-            class="photo photo-color"
+            class="photo"
           />
         </div>
       </section>
@@ -98,6 +99,12 @@ const facts = [
             href={pub.link}
             variant="text"
           >
+            <Thumbnail
+              slot="media"
+              size="sm"
+              image={pub.image}
+              icon={pub.icon ?? 'file-text'}
+            />
             <p class="text-[0.9375rem]">
               {pub.leadAuthor} et al. &middot; {pub.venue}
               {pub.status === 'accepted' && <> &middot; accepted</>}
@@ -113,6 +120,12 @@ const facts = [
       {
         homeProjects.map((project) => (
           <Row title={project.title} aside={project.year}>
+            <Thumbnail
+              slot="media"
+              size="sm"
+              image={project.image}
+              icon={project.icon ?? 'code-xml'}
+            />
             <p>{project.featured?.description ?? project.description}</p>
           </Row>
         ))

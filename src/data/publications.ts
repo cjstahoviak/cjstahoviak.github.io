@@ -4,6 +4,9 @@
 // update. The exported list is sorted newest first, and the entry numbers
 // on the publications page follow that order.
 
+import type { IconName, Thumbnail } from "./media";
+import dynamoHardware from "../assets/publications/dynamo-hardware.jpg";
+
 export interface Publication {
   /** Full paper title, as shown on the publications page. */
   title: string;
@@ -19,6 +22,13 @@ export interface Publication {
   skillTags: string[];
   /** External "see more" link (paper page, DOI, etc.). */
   link?: string;
+  /**
+   * Image beside the entry, on the publications page and the home page. A
+   * click opens it full size.
+   */
+  image?: Thumbnail;
+  /** Icon shown in the image's place when there is none. Defaults to file-text. */
+  icon?: IconName;
 }
 
 const entries: Publication[] = [
@@ -33,6 +43,10 @@ const entries: Publication[] = [
     status: "accepted",
     skillTags: ["Control Theory", "Multi-Robot Systems", "Motion Planning", "Optimization"],
     link: "https://bclab-unm.github.io/MARIAM/",
+    image: {
+      src: dynamoHardware,
+      alt: "Labelled photo of one of the two mobile manipulators, with its mocap markers, onboard computer, arm and force-sensing plate end-effector, above a photo of both robots holding a payload between their plates.",
+    },
   },
   {
     title:
@@ -42,6 +56,7 @@ const entries: Publication[] = [
     year: 2026,
     status: "accepted",
     skillTags: ["Computer Vision", "Human-Robot Interaction", "Mobile Robotics"],
+    icon: "hand",
   },
   {
     title:

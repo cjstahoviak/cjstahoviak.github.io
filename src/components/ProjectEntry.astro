@@ -1,16 +1,16 @@
 ---
 // One project in a list. Takes the fields of a Project (src/data/projects.ts)
 // or its Japanese counterpart (src/data/ja.ts) and renders them as an Entry.
-import { Image } from 'astro:assets';
+// On a list page the image (or an icon, when there is none) sits in the left
+// column; a stacked entry (/ja) has no image.
 import Entry from './Entry.astro';
-import type { ProjectFigure } from '../data/projects';
+import Thumbnail from './Thumbnail.astro';
+import type { IconName, Thumbnail as ThumbnailData } from '../data/media';
 
 interface Props {
   title: string;
   description: string;
   year: number | string;
-  /** 1-based position in the list, rendered as "01", "02", ... */
-  index: number;
   skillTags?: string[];
   /** Primary external page (repo, paper, write-up). */
   link?: string;
@@ -20,8 +20,10 @@ interface Props {
   code?: string;
   /** Write-up PDF hosted on this site. */
   paper?: string;
-  /** Figure set under the description. */
-  figure?: ProjectFigure;
+  /** Image beside the entry. */
+  image?: ThumbnailData;
+  /** Icon shown when there is no image. */
+  icon?: IconName;
   /** Link text overrides. Used by /ja. */
   linkLabel?: string;
   demoLabel?: string;
@@ -33,13 +35,13 @@ const {
   title,
   description,
   year,
-  index,
   skillTags,
   link,
   demo,
   code,
   paper,
-  figure,
+  image,
+  icon = 'code-xml',
   linkLabel = 'View page',
   demoLabel = 'View demo',
   stacked,
@@ -56,25 +58,12 @@ const links = [
 
 <Entry
   title={title}
-  number={String(index).padStart(2, '0')}
   aside={year}
   tags={skillTags}
   links={links}
   stacked={stacked}
   level={level}
 >
+  {!stacked && <Thumbnail slot="media" image={image} icon={icon} />}
   <p>{description}</p>
-  {
-    figure && (
-      <figure class="figure">
-        <Image
-          src={figure.src}
-          alt={figure.alt}
-          widths={[480, 800, 1400]}
-          sizes="(min-width: 800px) 700px, 100vw"
-        />
-        <figcaption>{figure.caption}</figcaption>
-      </figure>
-    )
-  }
 </Entry>

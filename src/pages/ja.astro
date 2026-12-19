@@ -118,9 +118,8 @@ const nameParts = meta.name
     <!-- ── プロジェクト ────────────────────────────────────────────────── -->
     <Section label={sections.projects} id="projects">
       {
-        projects.map((project, i) => (
+        projects.map((project) => (
           <ProjectEntry
-            index={i + 1}
             title={project.title}
             description={project.description}
             year={project.year}
@@ -141,10 +140,9 @@ const nameParts = meta.name
          Each carries a short Japanese summary underneath. -->
     <Section label={sections.publications} id="publications">
       {
-        publications.map((pub, i) => (
+        publications.map((pub) => (
           <PublicationEntry
             publication={pub}
-            index={i + 1}
             description={pub.description}
             statusLabel={
               pub.status === 'accepted' ? ui.statusAccepted : ui.statusPublished

@@ -1,11 +1,15 @@
 ---
-// A full list entry: a large numeral and a year in the left rail, then the
-// title, body, tags and links. Used by the projects, publications and blog
-// lists.
+// A full list entry: an image in the left column, then the title with its
+// year beside it, the body, tags and links. Used by the projects,
+// publications and blog lists.
 //
-// `stacked` drops the rail and sets the numeral and year above the title
-// instead, with a hairline rather than a heavy rule. Use it when the entry
-// already sits inside a <Section>, which has a rail of its own (/ja).
+// Pass the image in the `media` slot (a <Thumbnail>). The entry then uses the
+// wider media column (.media-rail). With no media it keeps the 200px rail
+// and sets the year there instead (the blog).
+//
+// `stacked` drops the left column and sets the year beside the title, with a
+// hairline rather than a heavy rule. Use it when the entry already sits inside
+// a <Section>, which has a rail of its own (/ja).
 interface EntryLink {
   label: string;
   href: string;
@@ -13,8 +17,6 @@ interface EntryLink {
 
 interface Props {
   title: string;
-  /** Two-digit position, e.g. "01". Omit for unnumbered lists (the blog). */
-  number?: string;
   /** Year or date. */
   aside?: string | number;
   /** Makes the title itself a link (blog posts). */
@@ -29,7 +31,6 @@ interface Props {
 
 const {
   title,
-  number,
   aside,
   href,
   tags,
@@ -40,36 +41,57 @@ const {
 
 const Heading = level === 3 ? 'h3' : 'h2';
 const isExternal = (url: string) => url.startsWith('http');
+const hasMedia = !stacked && Astro.slots.has('media');
+// The year goes in the rail only on a railed entry with no image.
+const asideInRail = !stacked && !hasMedia && aside !== undefined;
 ---
 
 <article
   class:list={[
     stacked
       ? 'mb-7 flex flex-col gap-3 border-b border-line pb-7'
-      : 'rail border-t-2 border-ink pt-7 pb-12',
+      : [hasMedia ? 'media-rail' : 'rail', 'border-t-2 border-ink pt-7 pb-12'],
   ]}
 >
   {
-    (number || aside) && (
-      <div class:list={['flex items-baseline gap-4', !stacked && 'rail-label']}>
-        {number && <span class="numeral">{number}</span>}
-        {aside && <span class="meta">{aside}</span>}
+    hasMedia && (
+      <div class="rail-label">
+        <slot name="media" />
+      </div>
+    )
+  }
+  {
+    asideInRail && (
+      <div class="rail-label">
+        <span class="meta">{aside}</span>
       </div>
     )
   }
 
   <div class:list={['flex flex-col gap-3', !stacked && 'rail-body']}>
-    <Heading class="title-lg">
+    <div>
+      <Heading class="title-lg inline">
+        {
+          href ? (
+            <a href={href} class="no-underline hover:underline">
+              {title}
+            </a>
+          ) : (
+            title
+          )
+        }
+      </Heading>
       {
-        href ? (
-          <a href={href} class="no-underline hover:underline">
-            {title}
-          </a>
-        ) : (
-          title
+        // An en space, not a margin: when a long title pushes the year onto
+        // the next line, the space stays at the end of the title's line and
+        // the year starts flush left.
+        !asideInRail && aside !== undefined && (
+          <>
+            &ensp;<span class="meta">{aside}</span>
+          </>
         )
       }
-    </Heading>
+    </div>
 
     {
       Astro.slots.has('default') && (

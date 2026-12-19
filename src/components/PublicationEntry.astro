@@ -1,6 +1,9 @@
 ---
-// One publication in a list, rendered as an Entry with a citation line.
+// One publication in a list, rendered as an Entry with a citation line. On a
+// list page the image (or an icon, when there is none) sits in the left
+// column; a stacked entry (/ja) has no image.
 import Entry from './Entry.astro';
+import Thumbnail from './Thumbnail.astro';
 import type { Publication } from '../data/publications';
 
 /**
@@ -10,12 +13,11 @@ import type { Publication } from '../data/publications';
 type PublicationLike = Pick<
   Publication,
   'title' | 'leadAuthor' | 'venue' | 'year' | 'status' | 'link'
->;
+> &
+  Partial<Pick<Publication, 'image' | 'icon'>>;
 
 interface Props {
   publication: PublicationLike;
-  /** 1-based position in the list, rendered as "01", "02", ... */
-  index: number;
   /** Optional one-line summary, rendered under the citation. Used by /ja. */
   description?: string;
   /** Label overrides for non-English pages. */
@@ -28,7 +30,6 @@ interface Props {
 
 const {
   publication: pub,
-  index,
   description,
   statusLabel: statusLabelOverride,
   etAl = 'et al.',
@@ -45,17 +46,21 @@ const links = pub.link ? [{ label: viewPageLabel, href: pub.link }] : [];
 
 <Entry
   title={pub.title}
-  number={String(index).padStart(2, '0')}
   aside={pub.year}
   tags={[statusLabel]}
   links={links}
   stacked={stacked}
   level={level}
 >
+  {
+    !stacked && (
+      <Thumbnail slot="media" image={pub.image} icon={pub.icon ?? 'file-text'} />
+    )
+  }
   <p>
     {isMe ? <strong class="font-semibold">{pub.leadAuthor}</strong> : pub.leadAuthor}
     {etAl}
-    <span class="text-muted"> &middot; <em>{pub.venue}</em>, {pub.year}</span>
+    <span class="text-muted"> &middot; <em>{pub.venue}</em></span>
   </p>
   {description && <p class="text-muted">{description}</p>}
 </Entry>

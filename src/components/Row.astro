@@ -2,6 +2,9 @@
 // A compact list row: title on the left, a year or date on the right, an
 // optional line of description underneath, and a hairline below. Used for
 // the home page lists and the awards list.
+//
+// Pass a small image in the `media` slot (a <Thumbnail size="sm">) and it sits
+// to the left of the title and description (the home page lists).
 interface Props {
   title: string;
   /** Year or date, right-aligned. */
@@ -27,31 +30,34 @@ const titleClass = {
 const external = href?.startsWith('http');
 ---
 
-<div class="mb-5.5 border-b border-line pb-5.5">
-  <div class="flex items-baseline justify-between gap-6">
-    <h3 class={titleClass}>
-      {
-        href ? (
-          <a
-            href={href}
-            {...(external
-              ? { target: '_blank', rel: 'noopener noreferrer' }
-              : {})}
-          >
-            {title}
-          </a>
-        ) : (
-          title
-        )
-      }
-    </h3>
-    {aside && <span class="meta">{aside}</span>}
+<div class="mb-5.5 flex gap-4 border-b border-line pb-5.5 sm:gap-5">
+  {Astro.slots.has('media') && <slot name="media" />}
+  <div class="min-w-0 flex-1">
+    <div class="flex items-baseline justify-between gap-6">
+      <h3 class={titleClass}>
+        {
+          href ? (
+            <a
+              href={href}
+              {...(external
+                ? { target: '_blank', rel: 'noopener noreferrer' }
+                : {})}
+            >
+              {title}
+            </a>
+          ) : (
+            title
+          )
+        }
+      </h3>
+      {aside && <span class="meta">{aside}</span>}
+    </div>
+    {
+      Astro.slots.has('default') && (
+        <div class="mt-2 max-w-[40rem] text-muted">
+          <slot />
+        </div>
+      )
+    }
   </div>
-  {
-    Astro.slots.has('default') && (
-      <div class="mt-2 max-w-[40rem] text-muted">
-        <slot />
-      </div>
-    )
-  }
 </div>

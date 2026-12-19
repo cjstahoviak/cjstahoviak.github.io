@@ -3,24 +3,17 @@
 // (projects.astro). Edit here — both pages update. The exported list is
 // sorted newest first.
 
-import type { ImageMetadata } from "astro";
+import type { IconName, Thumbnail } from "./media";
 import ggikPlus from "../assets/projects/ggik-plus.png";
 import hpcg from "../assets/projects/hpcg-benchmark.png";
 import hpl from "../assets/projects/hpl-benchmark.png";
+import lostInTranslation from "../assets/projects/lost-in-translation.png";
 import retrieval from "../assets/projects/multimodal-argument-retrieval.png";
 import policyValue from "../assets/projects/policy-vs-value-learning.png";
+import quadrotor from "../assets/projects/quadrotor-upward-kick.png";
 import sunspot from "../assets/projects/sunspot-forecasting.png";
 import sweptVolume from "../assets/projects/swept-volume-regression.png";
 import vitAttention from "../assets/projects/vit-attention-analysis.jpg";
-
-/** One figure shown under a project's description on the projects page. */
-export interface ProjectFigure {
-  src: ImageMetadata;
-  /** Describes the figure for screen readers. */
-  alt: string;
-  /** Short line set under the figure. */
-  caption: string;
-}
 
 export interface Project {
   title: string;
@@ -38,8 +31,13 @@ export interface Project {
   code?: string;
   /** Write-up PDF, a path under public/papers. Renders "Read paper". */
   paper?: string;
-  /** Optional figure. Shown on the projects page only. */
-  figure?: ProjectFigure;
+  /**
+   * Image beside the entry, on the projects page and the home page. A click
+   * opens it full size.
+   */
+  image?: Thumbnail;
+  /** Icon shown in the image's place when there is none. Defaults to code-xml. */
+  icon?: IconName;
   /**
    * Optional shorter variants for the home page, which lists each project in
    * a line or two. Any field omitted here falls back to the full version.
@@ -56,6 +54,11 @@ const entries: Project[] = [
     description:
       "Deep reinforcement learning for quadrotor control, with separate policies for tracking, hovering, and intercept. Trained in MuJoCo with PyTorch and JAX/Brax, plus a fast NumPy simulator extended for rapid iteration.",
     skillTags: ["Reinforcement Learning", "PyTorch", "JAX/Brax", "MuJoCo"],
+    image: {
+      src: quadrotor,
+      alt: "Two simulated quadrotors side by side after the same upward kick. The unidirectional one can only cut thrust and drifts up; the bidirectional one fires reverse thrust, drawn in red, to push itself back down.",
+      href: "/media/quadrotor-upward-kick.gif",
+    },
     featured: {
       description:
         "Deep reinforcement learning policies for quadrotor tracking, hovering, and intercept, trained in MuJoCo.",
@@ -69,10 +72,9 @@ const entries: Project[] = [
     skillTags: ["Graph Neural Networks", "Robot Kinematics", "Generative Models", "PyTorch"],
     code: "https://github.com/cjstahoviak/generative-graphik",
     paper: "/papers/ggik-plus.pdf",
-    figure: {
+    image: {
       src: ggikPlus,
       alt: "Flow diagram of one graph attention layer: node positions, node types and edge attributes pass through small networks that produce an attention score, a hidden message and a spatial message, which are summed to update each node.",
-      caption: "Message passing in one equivariant graph attention layer.",
     },
     featured: {
       description:
@@ -87,10 +89,9 @@ const entries: Project[] = [
     skillTags: ["Vision Transformers", "Interpretability", "Computer Vision", "PyTorch"],
     code: "https://github.com/cjstahoviak/ViT-Attention-Analysis",
     paper: "/papers/vit-attention-analysis.pdf",
-    figure: {
+    image: {
       src: vitAttention,
       alt: "Three panels: a photo of a red panda on a branch, a ResNet-50 Grad-CAM heatmap concentrated on the animal, and a Vision Transformer attention overlay with a few small bright spots spread across the image.",
-      caption: "The input image, ResNet-50 Grad-CAM, and final-layer ViT attention.",
     },
     featured: {
       description:
@@ -104,10 +105,9 @@ const entries: Project[] = [
       "REINFORCE, SARSA and DQN implemented in Python and trained for 2,000 episodes each on Gymnasium's Lunar Lander, with epsilon-greedy and Boltzmann exploration written by hand. Thirty configurations vary the learning rate, discount factor and exploration setting one at a time. Lowering the learning rate helped every algorithm, and DQN was the most sensitive to changes in exploration.",
     skillTags: ["Reinforcement Learning", "DQN", "Policy Gradients", "Gymnasium"],
     paper: "/papers/policy-vs-value-learning.pdf",
-    figure: {
+    image: {
       src: policyValue,
       alt: "Line chart of the 20-episode moving average reward over 2,000 episodes for the best configuration of each algorithm. DQN and SARSA climb to between 100 and 150, while REINFORCE stays below zero until about episode 1,600.",
-      caption: "Reward for the best configuration of each algorithm.",
     },
     featured: {
       description:
@@ -120,6 +120,7 @@ const entries: Project[] = [
     description:
       "AI-powered web application that consolidates and summarizes government legislation, making policy accessible and searchable. Built during the 2025 Lobo Hackathon, where it placed fourth.",
     skillTags: ["NLP", "LLMs", "Web Development"],
+    icon: "landmark",
     featured: {
       description:
         "AI-powered web app for consolidating and summarizing government legislation. 4th place at Lobo Hackathon.",
@@ -132,10 +133,9 @@ const entries: Project[] = [
       "A team report, with Joseph Hoang and Steven Zuniga, on running the HPL benchmark on two University of New Mexico clusters. It tests Amdahl's law on Easley and Gustafson's law on Hopper, then varies eight HPL parameters one at a time. I wrote the SLURM job templates the team built on and ran the parameter sweep, which showed the broadcast and row-swap settings mattered most. The team's best run reached 20.8 TFLOPS on 256 processes.",
     skillTags: ["High-Performance Computing", "MPI", "SLURM", "Benchmarking"],
     paper: "/papers/hpl-benchmark.pdf",
-    figure: {
+    image: {
       src: hpl,
       alt: "Eight small line charts, one per HPL parameter, each plotting run time and GFLOPS as that parameter changes. Most are nearly flat; the broadcast and swap charts show the largest changes.",
-      caption: "Run time and GFLOPS as each HPL parameter is varied.",
     },
     featured: {
       description:
@@ -149,10 +149,9 @@ const entries: Project[] = [
       "A team report, with Gregory Ziter-Glass and Evelyn Sanchez, on the HPCG benchmark on the University of New Mexico's Easley cluster. It compares CPU-only runs with NVIDIA L40 and H100 GPUs, and measures strong and weak scaling on CPU nodes. My part traced runs that failed to converge to HPCG's three-level multigrid preconditioner: the grid dimension has to stay even through three halvings.",
     skillTags: ["High-Performance Computing", "GPU Computing", "MPI", "Benchmarking"],
     paper: "/papers/hpcg-benchmark.pdf",
-    figure: {
+    image: {
       src: hpcg,
       alt: "Line chart of HPCG performance in GFLOPS per second against problem size. The CPU-only line stays near zero, three L40 GPUs level off near 400, and two H100 GPUs keep climbing past 1,100.",
-      caption: "HPCG performance by problem size on CPUs, L40 GPUs and H100 GPUs.",
     },
     featured: {
       description:
@@ -167,10 +166,9 @@ const entries: Project[] = [
     skillTags: ["RAG", "FAISS", "Graph Neural Networks", "NLP"],
     code: "https://github.com/cjstahoviak/RAG-Enhanced-Subreddit-Response-Modeling",
     paper: "/papers/multimodal-argument-retrieval.pdf",
-    figure: {
+    image: {
       src: retrieval,
       alt: "Block diagram: graph embeddings and text embeddings each pass through an encoder, are concatenated and scored, fused with cross-modal attention and a graph attention layer, then projected to an output embedding.",
-      caption: "The attention-based model that fuses text and graph embeddings.",
     },
     featured: {
       description:
@@ -185,10 +183,9 @@ const entries: Project[] = [
     skillTags: ["Time Series", "Recurrent Networks", "Mamba", "PyTorch"],
     code: "https://github.com/cjstahoviak/ST-Adv-Machine-Learning_Solar-Weather-Lab-Predicting-Sunspot-Activity",
     paper: "/papers/predicting-sunspot-activity.pdf",
-    figure: {
+    image: {
       src: sunspot,
       alt: "Line chart of normalized sunspot number over about 570 months of test data, showing four solar cycles, with the predictions of the four models closely following the true values.",
-      caption: "True and predicted sunspot numbers on the test set.",
     },
     featured: {
       description:
@@ -202,10 +199,9 @@ const entries: Project[] = [
       "A neural network that predicts the volume of space a robot sweeps through between a start and an end configuration, trained on 100,000 samples. A grid over network depth and width, cross-validated five times, was followed by an Optuna Bayesian search that cut test loss by 66 percent, from 6.38 to 2.14, at the cost of a much larger model.",
     skillTags: ["Deep Learning", "Hyperparameter Search", "Optuna"],
     paper: "/papers/swept-volume-regression.pdf",
-    figure: {
+    image: {
       src: sweptVolume,
       alt: "Line chart of evaluation loss on a log scale over 1,000 epochs for two-layer networks with 32, 64, 128 and 256 neurons per layer. Loss falls for every network and ends lower the wider the network.",
-      caption: "Evaluation loss for two-layer networks of increasing width.",
     },
     featured: {
       description:
@@ -218,6 +214,10 @@ const entries: Project[] = [
     description:
       "A web application that emulates the game of telephone with a randomized list of languages. Text is translated from one language directly to the next until a set limit is reached. The result is a strange and funny adaptation of the original text, often with odd grammar and vocabulary usage.",
     skillTags: ["JavaScript", "Web Development", "REST APIs"],
+    image: {
+      src: lostInTranslation,
+      alt: "The Lost in Translation app: a passage from Moby-Dick in the input box, a relay of language chips running from Polish and Latin to Norwegian, and an arrow pointing to English.",
+    },
     link: "https://calvinstahoviak.com/lost-in-translation",
     featured: {
       description:

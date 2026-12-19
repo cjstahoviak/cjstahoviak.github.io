@@ -17,9 +17,7 @@ import { publications } from '../data/publications';
     />
 
     {
-      publications.map((pub, i) => (
-        <PublicationEntry publication={pub} index={i + 1} />
-      ))
+      publications.map((pub) => <PublicationEntry publication={pub} />)
     }
   </div>
 </BaseLayout>
