@@ -2,6 +2,7 @@
 // Link tree. Layout only: the list lives in src/data/profile.ts.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
+import BrandIcon from '../components/BrandIcon.astro';
 import { linkTree } from '../data/profile';
 ---
 
@@ -14,16 +15,19 @@ import { linkTree } from '../data/profile';
 
     <ul class="border-t-2 border-ink">
       {
-        linkTree.map(({ label, href }) => (
+        linkTree.map(({ label, href, icon }) => (
           <li class="border-b border-line">
             <a
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              class="link-row title-lg flex items-baseline justify-between
+              class="link-row title-lg flex items-center justify-between
                 gap-6 py-5 no-underline"
             >
-              <span class="link-row-label">{label}</span>
+              <span class="flex items-center gap-4 sm:gap-5">
+                <BrandIcon name={icon} class="link-row-icon" />
+                <span class="link-row-label">{label}</span>
+              </span>
               <span class="text-accent-ink" aria-hidden="true">↗</span>
             </a>
           </li>
@@ -34,6 +38,15 @@ import { linkTree } from '../data/profile';
 </BaseLayout>
 
 <style>
+  /* The service's logo, in ink like the label, sized to its cap height.
+     :global because the class lands on BrandIcon's own <svg>, outside this
+     page's scoped styles. */
+  .link-row :global(.link-row-icon) {
+    width: 0.8em;
+    height: 0.8em;
+    flex: none;
+  }
+
   /* The whole row is the link, so underline only the name on hover rather
      than the gap between the name and the arrow. */
   @media (hover: hover) and (pointer: fine) {

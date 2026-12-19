@@ -33,23 +33,61 @@ export const social = {
   scholar: "https://scholar.google.com/citations?user=0ELvLnwAAAAJ&hl=en",
 };
 
+/** The logos src/components/BrandIcon.astro can draw, one per service. */
+export type BrandIconName =
+  | "github"
+  | "goodreads"
+  | "google-scholar"
+  | "instagram"
+  | "letterboxd"
+  | "linkedin"
+  | "myanimelist"
+  | "strava"
+  | "vivino";
+
 export interface LinkItem {
   label: string;
   href: string;
 }
 
+/** A /links row: a link plus the service's logo, shown beside the label. */
+export interface LinkTreeItem extends LinkItem {
+  icon: BrandIconName;
+}
+
 /** Every outbound profile, in the order /links lists them. */
-export const linkTree: LinkItem[] = [
-  { label: "LinkedIn", href: social.linkedin },
-  { label: "GitHub", href: social.github },
-  { label: "Google Scholar", href: social.scholar },
-  { label: "Instagram", href: "https://www.instagram.com/calvinnjames/" },
+export const linkTree: LinkTreeItem[] = [
+  { label: "LinkedIn", href: social.linkedin, icon: "linkedin" },
+  { label: "GitHub", href: social.github, icon: "github" },
+  { label: "Google Scholar", href: social.scholar, icon: "google-scholar" },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/calvinnjames/",
+    icon: "instagram",
+  },
   {
     label: "Goodreads",
     href: "https://www.goodreads.com/user/show/196701152-calvin",
+    icon: "goodreads",
   },
-  { label: "Letterboxd", href: "https://letterboxd.com/cjstahoviak/" },
-  { label: "MyAnimeList", href: "https://myanimelist.net/profile/goToBedCalvin" },
-  { label: "Strava", href: "https://www.strava.com/athletes/198820895" },
-  { label: "Vivino", href: "https://www.vivino.com/users/calvin.stahoviak" },
+  {
+    label: "Letterboxd",
+    href: "https://letterboxd.com/cjstahoviak/",
+    icon: "letterboxd",
+  },
+  {
+    label: "MyAnimeList",
+    href: "https://myanimelist.net/profile/goToBedCalvin",
+    icon: "myanimelist",
+  },
+  {
+    label: "Strava",
+    href: "https://www.strava.com/athletes/198820895",
+    icon: "strava",
+  },
+  {
+    label: "Vivino",
+    href: "https://www.vivino.com/users/calvin.stahoviak",
+    icon: "vivino",
+  },
 ];
