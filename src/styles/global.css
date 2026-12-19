@@ -227,6 +227,24 @@ html.dark {
   .photo-color {
     filter: none;
   }
+
+  /* A project figure: a chart or diagram under an entry's description. Unlike
+     photos these keep their colour, because the colour carries the data. The
+     images have a white ground of their own, so they read as a sheet set on
+     the page in both themes. */
+  .figure {
+    margin-block: 0.5rem 0.25rem;
+  }
+  .figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .figure figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
 }
 
 /* ── Japanese (/ja) typography ──

@@ -3,6 +3,21 @@
 // (projects.astro). Edit here — both pages update. The exported list is
 // sorted newest first.
 
+import type { ImageMetadata } from "astro";
+import ggikPlus from "../assets/projects/ggik-plus.png";
+import retrieval from "../assets/projects/multimodal-argument-retrieval.png";
+import sunspot from "../assets/projects/sunspot-forecasting.png";
+import vitAttention from "../assets/projects/vit-attention-analysis.jpg";
+
+/** One figure shown under a project's description on the projects page. */
+export interface ProjectFigure {
+  src: ImageMetadata;
+  /** Describes the figure for screen readers. */
+  alt: string;
+  /** Short line set under the figure. */
+  caption: string;
+}
+
 export interface Project {
   title: string;
   /** Full description, shown on the projects page. */
@@ -15,6 +30,12 @@ export interface Project {
   link?: string;
   /** Optional live demo, when it is separate from `link`. Renders "View demo". */
   demo?: string;
+  /** Source code repository. Renders "View code". */
+  code?: string;
+  /** Write-up PDF, a path under public/papers. Renders "Read paper". */
+  paper?: string;
+  /** Optional figure. Shown on the projects page only. */
+  figure?: ProjectFigure;
   /**
    * Optional shorter variants for the home page, which lists each project in
    * a line or two. Any field omitted here falls back to the full version.
@@ -37,6 +58,52 @@ const entries: Project[] = [
     },
   },
   {
+    title: "GGIK+: Learned Inverse Kinematics with Graph Attention",
+    year: 2025,
+    description:
+      "An extension of the Generative Graphical Inverse Kinematics (GGIK) model, written with Gabriel Urbaitis, aimed at robots whose consecutive joint axes are not coplanar. It adds direction vectors to the distance-graph formulation and attention-weighted message passing to the equivariant graph network. Trained on 5,120 randomly generated arms with 5 to 8 joints, GGIK+ did not beat the base model, but the base model itself improved when trained on the non-coplanar data.",
+    skillTags: ["Graph Neural Networks", "Robot Kinematics", "Generative Models", "PyTorch"],
+    code: "https://github.com/cjstahoviak/generative-graphik",
+    figure: {
+      src: ggikPlus,
+      alt: "Flow diagram of one graph attention layer: node positions, node types and edge attributes pass through small networks that produce an attention score, a hidden message and a spatial message, which are summed to update each node.",
+      caption: "Message passing in one equivariant graph attention layer.",
+    },
+    featured: {
+      description:
+        "Graph attention and direction vectors added to a generative inverse kinematics model, for robots with non-coplanar joint axes.",
+    },
+  },
+  {
+    title: "Vision Transformer Attention Analysis",
+    year: 2025,
+    description:
+      "A look inside a pretrained Vision Transformer as it classifies a single image. Class-token attention is overlaid on the image layer by layer and head by head, mean attention distance is measured for every head, and the result is compared with Grad-CAM on ResNet-50. Attention converges onto a few anchor points by the final layer, while the CNN stays on the animal itself.",
+    skillTags: ["Vision Transformers", "Interpretability", "Computer Vision", "PyTorch"],
+    code: "https://github.com/cjstahoviak/ViT-Attention-Analysis",
+    paper: "/papers/vit-attention-analysis.pdf",
+    figure: {
+      src: vitAttention,
+      alt: "Three panels: a photo of a red panda on a branch, a ResNet-50 Grad-CAM heatmap concentrated on the animal, and a Vision Transformer attention overlay with a few small bright spots spread across the image.",
+      caption: "The input image, ResNet-50 Grad-CAM, and final-layer ViT attention.",
+    },
+    featured: {
+      description:
+        "Visualizing where a Vision Transformer attends, layer by layer, against Grad-CAM on a CNN.",
+    },
+  },
+  {
+    title: "Policy vs. Value Learning on Lunar Lander",
+    year: 2025,
+    description:
+      "REINFORCE, SARSA and DQN implemented in Python and trained for 2,000 episodes each on Gymnasium's Lunar Lander, with epsilon-greedy and Boltzmann exploration written by hand. Thirty configurations vary the learning rate, discount factor and exploration setting one at a time. Lowering the learning rate helped every algorithm, and DQN was the most sensitive to changes in exploration.",
+    skillTags: ["Reinforcement Learning", "DQN", "Policy Gradients", "Gymnasium"],
+    featured: {
+      description:
+        "REINFORCE, SARSA and DQN compared across thirty hyperparameter configurations on Lunar Lander.",
+    },
+  },
+  {
     title: "Legislature Summarizer",
     year: 2025,
     description:
@@ -45,6 +112,53 @@ const entries: Project[] = [
     featured: {
       description:
         "AI-powered web app for consolidating and summarizing government legislation. 4th place at Lobo Hackathon.",
+    },
+  },
+  {
+    title: "Retrieval-Augmented Generation on Reddit Communities",
+    year: 2025,
+    description:
+      "A retrieval-augmented generation pipeline over 100,000 comments from each of two subreddits, with FAISS for retrieval. Sentence-transformer embeddings are compared with Node2Vec, graph convolution, concatenation, and attention-based fusion of text and graph embeddings. Retrieval surfaced comments in each community's own voice, but they did not improve the language model's answers.",
+    skillTags: ["RAG", "FAISS", "Graph Neural Networks", "NLP"],
+    code: "https://github.com/cjstahoviak/RAG-Enhanced-Subreddit-Response-Modeling",
+    paper: "/papers/multimodal-argument-retrieval.pdf",
+    figure: {
+      src: retrieval,
+      alt: "Block diagram: graph embeddings and text embeddings each pass through an encoder, are concatenated and scored, fused with cross-modal attention and a graph attention layer, then projected to an output embedding.",
+      caption: "The attention-based model that fuses text and graph embeddings.",
+    },
+    featured: {
+      description:
+        "Text and graph embeddings compared for retrieval-augmented generation over two subreddits.",
+    },
+  },
+  {
+    title: "Sunspot Forecasting with Sequence Models",
+    year: 2025,
+    description:
+      "RNN, LSTM, GRU and Mamba models trained in PyTorch on NOAA's monthly sunspot record, which goes back to 1749, across 28 hyperparameter configurations. The three recurrent models finished within a few percent of each other, with a best RMSE near 0.057, a sign that a single-feature series this simple does not reward the more complex architectures.",
+    skillTags: ["Time Series", "Recurrent Networks", "Mamba", "PyTorch"],
+    code: "https://github.com/cjstahoviak/ST-Adv-Machine-Learning_Solar-Weather-Lab-Predicting-Sunspot-Activity",
+    paper: "/papers/predicting-sunspot-activity.pdf",
+    figure: {
+      src: sunspot,
+      alt: "Line chart of normalized sunspot number over about 570 months of test data, showing four solar cycles, with the predictions of the four models closely following the true values.",
+      caption: "True and predicted sunspot numbers on the test set.",
+    },
+    featured: {
+      description:
+        "RNN, LSTM, GRU and Mamba compared on NOAA's monthly sunspot record.",
+    },
+  },
+  {
+    title: "Swept-Volume Regression with Deep Networks",
+    year: 2025,
+    description:
+      "A neural network that predicts the volume of space a robot sweeps through between a start and an end configuration, trained on 100,000 samples. A grid over network depth and width, cross-validated five times, was followed by an Optuna Bayesian search that cut test loss by 66 percent, from 6.38 to 2.14, at the cost of a much larger model.",
+    skillTags: ["Deep Learning", "Hyperparameter Search", "Optuna"],
+    featured: {
+      description:
+        "Predicting a robot's swept volume with a deep network tuned by Bayesian search.",
     },
   },
   {
@@ -66,3 +180,6 @@ const entries: Project[] = [
  * year keep the order they appear in above — reorder them there to control it.
  */
 export const projects: Project[] = [...entries].sort((a, b) => b.year - a.year);
+
+/** The home page lists only the first few; the projects page lists them all. */
+export const homeProjects: Project[] = projects.slice(0, 5);
