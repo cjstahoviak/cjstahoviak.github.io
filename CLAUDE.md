@@ -36,7 +36,7 @@ Flat Swiss-grid minimalism. A light page, black type, heavy and thin rules, one 
 - One accent colour, used sparingly. As a fill: the logo square, the square in front of each section label, the footer block. As a thin mark on the page: the entry numerals, link underlines, list bullets. Body text is never set in it
 - A left rail: section labels sit in a fixed 200px column with the content beside them
 - Almost no motion. The one entrance animation is the home hero, which unfolds like a sheet of paper on load (`Unfold`). Nothing else animates on load or on scroll
-- Photos are black and white (`.photo`), so the accent stays the only colour on the page. The one exception is the portrait on the home page, which is in colour (`.photo-color`) and has a folded corner (`.dog-ear`)
+- Photos are black and white (`.photo`), so the accent stays the only colour on the page. The one exception is the portrait on the home page, which is in colour (`.photo-color`)
 
 ### Color Palette
 

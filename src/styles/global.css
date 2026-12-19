@@ -227,32 +227,6 @@ html.dark {
   .photo-color {
     filter: none;
   }
-
-  /* A folded top-right corner on a photo: the corner is cut away and the
-     flap, the back of the print, lies over the picture. */
-  .dog-ear {
-    position: relative;
-    --ear: clamp(1.75rem, 4vw, 2.5rem);
-  }
-  .dog-ear > img {
-    clip-path: polygon(
-      0 0,
-      calc(100% - var(--ear)) 0,
-      100% var(--ear),
-      100% 100%,
-      0 100%
-    );
-  }
-  .dog-ear::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: var(--ear);
-    height: var(--ear);
-    background-color: var(--color-line);
-    clip-path: polygon(0 0, 100% 100%, 0 100%);
-  }
 }
 
 /* ── Japanese (/ja) typography ──
