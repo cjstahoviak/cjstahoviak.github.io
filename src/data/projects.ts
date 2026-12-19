@@ -5,6 +5,8 @@
 
 import type { ImageMetadata } from "astro";
 import ggikPlus from "../assets/projects/ggik-plus.png";
+import hpcg from "../assets/projects/hpcg-benchmark.png";
+import hpl from "../assets/projects/hpl-benchmark.png";
 import retrieval from "../assets/projects/multimodal-argument-retrieval.png";
 import policyValue from "../assets/projects/policy-vs-value-learning.png";
 import sunspot from "../assets/projects/sunspot-forecasting.png";
@@ -66,6 +68,7 @@ const entries: Project[] = [
       "An extension of the Generative Graphical Inverse Kinematics (GGIK) model, written with Gabriel Urbaitis, aimed at robots whose consecutive joint axes are not coplanar. It adds direction vectors to the distance-graph formulation and attention-weighted message passing to the equivariant graph network. Trained on 5,120 randomly generated arms with 5 to 8 joints, GGIK+ did not beat the base model, but the base model itself improved when trained on the non-coplanar data.",
     skillTags: ["Graph Neural Networks", "Robot Kinematics", "Generative Models", "PyTorch"],
     code: "https://github.com/cjstahoviak/generative-graphik",
+    paper: "/papers/ggik-plus.pdf",
     figure: {
       src: ggikPlus,
       alt: "Flow diagram of one graph attention layer: node positions, node types and edge attributes pass through small networks that produce an attention score, a hidden message and a spatial message, which are summed to update each node.",
@@ -120,6 +123,40 @@ const entries: Project[] = [
     featured: {
       description:
         "AI-powered web app for consolidating and summarizing government legislation. 4th place at Lobo Hackathon.",
+    },
+  },
+  {
+    title: "High-Performance Linpack on Two Clusters",
+    year: 2025,
+    description:
+      "A team report, with Joseph Hoang and Steven Zuniga, on running the HPL benchmark on two University of New Mexico clusters. It tests Amdahl's law on Easley and Gustafson's law on Hopper, then varies eight HPL parameters one at a time. I wrote the SLURM job templates the team built on and ran the parameter sweep, which showed the broadcast and row-swap settings mattered most. The team's best run reached 20.8 TFLOPS on 256 processes.",
+    skillTags: ["High-Performance Computing", "MPI", "SLURM", "Benchmarking"],
+    paper: "/papers/hpl-benchmark.pdf",
+    figure: {
+      src: hpl,
+      alt: "Eight small line charts, one per HPL parameter, each plotting run time and GFLOPS as that parameter changes. Most are nearly flat; the broadcast and swap charts show the largest changes.",
+      caption: "Run time and GFLOPS as each HPL parameter is varied.",
+    },
+    featured: {
+      description:
+        "Scaling laws and a parameter sweep for the HPL benchmark on two university clusters.",
+    },
+  },
+  {
+    title: "High-Performance Conjugate Gradient on GPUs and CPUs",
+    year: 2025,
+    description:
+      "A team report, with Gregory Ziter-Glass and Evelyn Sanchez, on the HPCG benchmark on the University of New Mexico's Easley cluster. It compares CPU-only runs with NVIDIA L40 and H100 GPUs, and measures strong and weak scaling on CPU nodes. My part traced runs that failed to converge to HPCG's three-level multigrid preconditioner: the grid dimension has to stay even through three halvings.",
+    skillTags: ["High-Performance Computing", "GPU Computing", "MPI", "Benchmarking"],
+    paper: "/papers/hpcg-benchmark.pdf",
+    figure: {
+      src: hpcg,
+      alt: "Line chart of HPCG performance in GFLOPS per second against problem size. The CPU-only line stays near zero, three L40 GPUs level off near 400, and two H100 GPUs keep climbing past 1,100.",
+      caption: "HPCG performance by problem size on CPUs, L40 GPUs and H100 GPUs.",
+    },
+    featured: {
+      description:
+        "CPU and GPU performance, scaling, and multigrid behaviour of the HPCG benchmark.",
     },
   },
   {
