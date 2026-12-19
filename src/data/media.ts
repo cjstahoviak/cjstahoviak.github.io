@@ -4,8 +4,9 @@
 import type { ImageMetadata } from "astro";
 
 /**
- * The image beside an entry: a photo, a chart or a diagram. It is set in a
- * 3:2 frame, and a click on it opens `href`, or the full-size image.
+ * The image beside an entry: a photo, a chart, a diagram or a short video. It
+ * is set in a 3:2 frame, and a click on it opens `href`, or the full-size
+ * image.
  */
 export interface Thumbnail {
   src: ImageMetadata;
@@ -19,6 +20,12 @@ export interface Thumbnail {
   fit?: "contain" | "cover";
   /** Where a click on the image goes. Defaults to the full-size image. */
   href?: string;
+  /**
+   * A short, silent clip, as a path under public/media (H.264 MP4, about
+   * 600px wide). It loops in the frame while it is on screen, with `src` as
+   * its poster frame. Under reduced motion only the poster shows.
+   */
+  video?: string;
 }
 
 /**

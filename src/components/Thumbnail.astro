@@ -2,9 +2,13 @@
 // The image beside an entry, in a 3:2 frame. With no image, the frame holds a
 // line icon instead, so every entry in a list keeps the same left edge.
 //
+// An image with a `video` plays that clip in the frame instead: silent,
+// looping, and only while it is on screen. The image is its poster frame,
+// and the only thing shown under reduced motion or with scripts off.
+//
 // `size="lg"` is the left column of a list page (/projects, /publications);
 // `size="sm"` sits beside a row title on the home page.
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import Icon from './Icon.astro';
 import type { IconName, Thumbnail as ThumbnailData } from '../data/media';
 
@@ -20,22 +24,43 @@ const { image, icon, size = 'lg' } = Astro.props;
 const widths = size === 'lg' ? [280, 560, 840] : [96, 192, 288];
 const sizes = size === 'lg' ? '(min-width: 50rem) 17.5rem, 100vw' : '6rem';
 const href = image ? (image.href ?? image.src.src) : undefined;
+const external = href?.startsWith('http');
+const fitClass =
+  image?.fit === 'cover' ? 'object-cover' : 'bg-sheet object-contain';
+const poster =
+  image?.video && (await getImage({ src: image.src, width: 600 })).src;
 ---
 
 <div class:list={['thumb', size === 'sm' && 'thumb-sm']}>
   {
     image ? (
-      <a href={href} class="block h-full no-underline">
-        <Image
-          src={image.src}
-          alt={image.alt}
-          widths={widths}
-          sizes={sizes}
-          class:list={[
-            'h-full w-full',
-            image.fit === 'cover' ? 'object-cover' : 'bg-sheet object-contain',
-          ]}
-        />
+      <a
+        href={href}
+        class="block h-full no-underline"
+        {...(image.video ? { 'aria-label': image.alt } : {})}
+        {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      >
+        {image.video ? (
+          <video
+            src={image.video}
+            poster={poster}
+            muted
+            loop
+            playsinline
+            preload="none"
+            aria-hidden="true"
+            data-thumb-video
+            class:list={['h-full w-full', fitClass]}
+          />
+        ) : (
+          <Image
+            src={image.src}
+            alt={image.alt}
+            widths={widths}
+            sizes={sizes}
+            class:list={['h-full w-full', fitClass]}
+          />
+        )}
       </a>
     ) : (
       <div class="flex h-full items-center justify-center bg-wash text-muted">
@@ -44,3 +69,26 @@ const href = image ? (image.href ?? image.src.src) : undefined;
     )
   }
 </div>
+
+<script>
+  // Play each clip while it is on screen and pause it when it scrolls away.
+  // Under reduced motion nothing plays, and the poster frame stays.
+  const videos = document.querySelectorAll<HTMLVideoElement>(
+    'video[data-thumb-video]',
+  );
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (videos.length > 0 && !reduceMotion.matches) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        const video = entry.target as HTMLVideoElement;
+        if (entry.isIntersecting) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      }
+    });
+    videos.forEach((video) => observer.observe(video));
+  }
+</script>

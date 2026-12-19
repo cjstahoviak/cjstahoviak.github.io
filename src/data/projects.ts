@@ -57,6 +57,7 @@ const entries: Project[] = [
     image: {
       src: quadrotor,
       alt: "Two simulated quadrotors side by side after the same upward kick. The unidirectional one can only cut thrust and drifts up; the bidirectional one fires reverse thrust, drawn in red, to push itself back down.",
+      video: "/media/quadrotor-upward-kick.mp4",
       href: "/media/quadrotor-upward-kick.gif",
     },
     featured: {

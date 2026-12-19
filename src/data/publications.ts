@@ -5,7 +5,7 @@
 // on the publications page follow that order.
 
 import type { IconName, Thumbnail } from "./media";
-import dynamoHardware from "../assets/publications/dynamo-hardware.jpg";
+import dynamoTrial from "../assets/publications/dynamo-trial-20.jpg";
 
 export interface Publication {
   /** Full paper title, as shown on the publications page. */
@@ -44,8 +44,11 @@ const entries: Publication[] = [
     skillTags: ["Control Theory", "Multi-Robot Systems", "Motion Planning", "Optimization"],
     link: "https://bclab-unm.github.io/MARIAM/",
     image: {
-      src: dynamoHardware,
-      alt: "Labelled photo of one of the two mobile manipulators, with its mocap markers, onboard computer, arm and force-sensing plate end-effector, above a photo of both robots holding a payload between their plates.",
+      src: dynamoTrial,
+      alt: "Video of two mobile manipulators carrying a payload between their end-effector plates across a lab floor, with no grasp on it, under dynamic admittance control.",
+      fit: "cover",
+      video: "/media/dynamo-trial-20.mp4",
+      href: "https://bclab-unm.github.io/MARIAM/",
     },
   },
   {
