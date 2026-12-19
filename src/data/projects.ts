@@ -6,7 +6,9 @@
 import type { ImageMetadata } from "astro";
 import ggikPlus from "../assets/projects/ggik-plus.png";
 import retrieval from "../assets/projects/multimodal-argument-retrieval.png";
+import policyValue from "../assets/projects/policy-vs-value-learning.png";
 import sunspot from "../assets/projects/sunspot-forecasting.png";
+import sweptVolume from "../assets/projects/swept-volume-regression.png";
 import vitAttention from "../assets/projects/vit-attention-analysis.jpg";
 
 /** One figure shown under a project's description on the projects page. */
@@ -98,6 +100,12 @@ const entries: Project[] = [
     description:
       "REINFORCE, SARSA and DQN implemented in Python and trained for 2,000 episodes each on Gymnasium's Lunar Lander, with epsilon-greedy and Boltzmann exploration written by hand. Thirty configurations vary the learning rate, discount factor and exploration setting one at a time. Lowering the learning rate helped every algorithm, and DQN was the most sensitive to changes in exploration.",
     skillTags: ["Reinforcement Learning", "DQN", "Policy Gradients", "Gymnasium"],
+    paper: "/papers/policy-vs-value-learning.pdf",
+    figure: {
+      src: policyValue,
+      alt: "Line chart of the 20-episode moving average reward over 2,000 episodes for the best configuration of each algorithm. DQN and SARSA climb to between 100 and 150, while REINFORCE stays below zero until about episode 1,600.",
+      caption: "Reward for the best configuration of each algorithm.",
+    },
     featured: {
       description:
         "REINFORCE, SARSA and DQN compared across thirty hyperparameter configurations on Lunar Lander.",
@@ -156,6 +164,12 @@ const entries: Project[] = [
     description:
       "A neural network that predicts the volume of space a robot sweeps through between a start and an end configuration, trained on 100,000 samples. A grid over network depth and width, cross-validated five times, was followed by an Optuna Bayesian search that cut test loss by 66 percent, from 6.38 to 2.14, at the cost of a much larger model.",
     skillTags: ["Deep Learning", "Hyperparameter Search", "Optuna"],
+    paper: "/papers/swept-volume-regression.pdf",
+    figure: {
+      src: sweptVolume,
+      alt: "Line chart of evaluation loss on a log scale over 1,000 epochs for two-layer networks with 32, 64, 128 and 256 neurons per layer. Loss falls for every network and ends lower the wider the network.",
+      caption: "Evaluation loss for two-layer networks of increasing width.",
+    },
     featured: {
       description:
         "Predicting a robot's swept volume with a deep network tuned by Bayesian search.",
