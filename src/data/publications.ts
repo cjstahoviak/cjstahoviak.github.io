@@ -5,6 +5,7 @@
 
 import type { IconName, Thumbnail } from "./media";
 import dynamoTrial from "../assets/publications/dynamo-trial-20.jpg";
+import constrainedMotionSetup from "../assets/publications/rapid-constrained-motion-setup.jpg";
 
 export interface Publication {
   /** Full paper title, as shown on the publications page. */
@@ -81,6 +82,11 @@ const entries: Publication[] = [
     status: "published",
     skillTags: ["Computer Vision", "CUDA", "ROS", "State Estimation"],
     link: "https://ieeexplore.ieee.org/document/10637056",
+    image: {
+      src: constrainedMotionSetup,
+      alt: "Photo of the experimental setup: a robot arm with a camera at its wrist looks at a blue block on a linear slider. An inset shows the camera's view, with the block and its bearings outlined and labelled by the object detector.",
+      fit: "cover",
+    },
   },
 ];
 
