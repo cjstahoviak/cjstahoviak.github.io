@@ -54,6 +54,7 @@ const entries: Project[] = [
     description:
       "Deep reinforcement learning for quadrotor control, with separate policies for tracking, hovering, and intercept. Trained in MuJoCo with PyTorch and JAX/Brax, plus a fast NumPy simulator extended for rapid iteration.",
     skillTags: ["Reinforcement Learning", "PyTorch", "JAX/Brax", "MuJoCo"],
+    code: "https://github.com/cjstahoviak/Bidirectional-Quadrotor",
     image: {
       src: quadrotor,
       alt: "Two simulated quadrotors side by side after the same upward kick. The unidirectional one can only cut thrust and drifts up; the bidirectional one fires reverse thrust, drawn in red, to push itself back down.",

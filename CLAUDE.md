@@ -194,7 +194,7 @@ ffmpeg -i input.mov -an -vf "scale=600:-2" -c:v libx264 -pix_fmt yuv420p \
 
 ### `public/papers/`: write-up PDFs
 
-Course-project write-ups, linked from their entries as "Read paper". Each is built from its LaTeX source in a private paper repo, which syncs with Overleaf, and keeps that source's "DRAFT / DO NOT CITE" watermark. Fix a PDF at the source, rebuild it and copy it here; never edit the PDF itself. After pushing to a paper repo, pull the change into Overleaf (Integrations → GitHub) before anyone edits there.
+Course-project write-ups, linked from their entries as "Read paper". Each is built from its LaTeX source in a paper repo, which syncs with Overleaf, and keeps that source's "DRAFT / DO NOT CITE" watermark. Fix a PDF at the source, rebuild it and copy it here; never edit the PDF itself. After pushing to a paper repo, pull the change into Overleaf (Integrations → GitHub) before anyone edits there.
 
 | PDF | Paper repo | Code repo |
 |-----|------------|-----------|
@@ -207,7 +207,7 @@ Course-project write-ups, linked from their entries as "Read paper". Each is bui
 | `hpl-benchmark.pdf` | HPC-Project-1-HPL-Benchmark-Paper | — |
 | `hpcg-benchmark.pdf` | HPC-Project-2-HPCG-Benchmark-Paper | — |
 
-The two HPC repos sync from Calvin's own "(Copy)" projects in Overleaf, not the course originals. Building the sources needs `texlive-publishers` (IEEEtran), `texlive-fonts-extra` (the acmart fonts) and `texlive-plain-generic`; build each with `latexmk -pdf main.tex`.
+The four paper repos that go with a code repo are public, so the `paper/` submodule in each code repo resolves; the RL and HPC paper repos are private (the HPC ones hold grade reports). The two HPC repos sync from Calvin's own "(Copy)" projects in Overleaf, not the course originals. Building the sources needs `texlive-publishers` (IEEEtran), `texlive-fonts-extra` (the acmart fonts) and `texlive-plain-generic`; build each with `latexmk -pdf main.tex`.
 
 The ViT source holds its figures as full-size PNGs, which make a 21 MB PDF. Build the site copy from a scratch copy of the repo instead, with every figure wider than 1800px scaled to 1800px, the four photo overlays saved as JPEG (quality 90, on white) and the `\includegraphics` paths changed to match. That gives about 3 MB. Leave the repo's own images full size.
 
