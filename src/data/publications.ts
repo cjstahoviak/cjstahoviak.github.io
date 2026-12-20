@@ -6,6 +6,8 @@
 import type { IconName, Thumbnail } from "./media";
 import dynamoTrial from "../assets/publications/dynamo-trial-20.jpg";
 import constrainedMotionSetup from "../assets/publications/rapid-constrained-motion-setup.jpg";
+import perceivedConstraintAbstract from "../assets/publications/perceived-constraint-graphical-abstract.jpg";
+import perceivedConstraintValve from "../assets/publications/perceived-constraint-valve.jpg";
 
 export interface Publication {
   /** Full paper title, as shown on the publications page. */
@@ -70,6 +72,13 @@ const entries: Publication[] = [
     status: "published",
     skillTags: ["Physics-Informed ML", "Deep Learning", "System Identification"],
     link: "https://asmedigitalcollection.asme.org/lettersdynsys/article-abstract/6/1/011008/1221793/Perceived-Constraint-Identification-Using-Physics?redirectedFrom=fulltext",
+    image: {
+      src: perceivedConstraintValve,
+      alt: "A pipe valve reconstructed in 3D from the robot's depth camera, beside the robot arm. The detector has labelled the handwheel, pipe and pipe valve, and a dashed blue line with a curved arrow marks the handwheel's estimated axis of rotation.",
+      fit: "cover",
+      // A click opens the whole graphical abstract: three scenes and the pipeline.
+      href: perceivedConstraintAbstract.src,
+    },
   },
   {
     title:
