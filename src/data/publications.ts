@@ -1,8 +1,7 @@
 // Single source of truth for publications.
 // Rendered by the home page list (index.astro) and the publications page
 // (publications.astro, via PublicationEntry.astro). Edit here — both pages
-// update. The exported list is sorted newest first, and the entry numbers
-// on the publications page follow that order.
+// update. The exported list is sorted newest first.
 
 import type { IconName, Thumbnail } from "./media";
 import dynamoTrial from "../assets/publications/dynamo-trial-20.jpg";
