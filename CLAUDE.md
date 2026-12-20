@@ -207,7 +207,9 @@ Course-project write-ups, linked from their entries as "Read paper". Each is bui
 | `hpl-benchmark.pdf` | HPC-Project-1-HPL-Benchmark-Paper | — |
 | `hpcg-benchmark.pdf` | HPC-Project-2-HPCG-Benchmark-Paper | — |
 
-The two HPC repos sync from Calvin's own "(Copy)" projects in Overleaf, not the course originals. Building the sources needs `texlive-publishers` (IEEEtran), `texlive-fonts-extra` (the acmart fonts) and `texlive-plain-generic`.
+The two HPC repos sync from Calvin's own "(Copy)" projects in Overleaf, not the course originals. Building the sources needs `texlive-publishers` (IEEEtran), `texlive-fonts-extra` (the acmart fonts) and `texlive-plain-generic`; build each with `latexmk -pdf main.tex`.
+
+The ViT source holds its figures as full-size PNGs, which make a 21 MB PDF. Build the site copy from a scratch copy of the repo instead, with every figure wider than 1800px scaled to 1800px, the four photo overlays saved as JPEG (quality 90, on white) and the `\includegraphics` paths changed to match. That gives about 3 MB. Leave the repo's own images full size.
 
 The resume and CV PDFs are not in this repo. The Calvin-Stahoviak-Resume-CV
 repo builds them on every push and publishes them with GitHub Pages under this
