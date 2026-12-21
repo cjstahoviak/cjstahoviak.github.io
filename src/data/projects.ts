@@ -57,7 +57,7 @@ const entries: Project[] = [
     code: "https://github.com/cjstahoviak/Bidirectional-Quadrotor",
     image: {
       src: quadrotor,
-      alt: "Two simulated quadrotors side by side after the same upward kick. The unidirectional one can only cut thrust and drifts up; the bidirectional one fires reverse thrust, drawn in red, to push itself back down.",
+      alt: "Animation of two simulated quadrotors after the same upward 4 m/s kick, beside a plot of their height. The unidirectional one can only cut thrust and peaks 0.82 m above its target; the bidirectional one fires reverse thrust, drawn in red, to push itself back down and peaks at 0.45 m.",
       video: "/media/quadrotor-upward-kick.mp4",
       href: "/media/quadrotor-upward-kick.gif",
     },
