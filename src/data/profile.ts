@@ -35,6 +35,7 @@ export const social = {
 
 /** The logos src/components/BrandIcon.astro can draw, one per service. */
 export type BrandIconName =
+  | "chess-com"
   | "github"
   | "goodreads"
   | "google-scholar"
@@ -84,6 +85,11 @@ export const linkTree: LinkTreeItem[] = [
     label: "Strava",
     href: "https://www.strava.com/athletes/198820895",
     icon: "strava",
+  },
+  {
+    label: "Chess.com",
+    href: "https://www.chess.com/member/calvinblunders",
+    icon: "chess-com",
   },
   {
     label: "Vivino",
