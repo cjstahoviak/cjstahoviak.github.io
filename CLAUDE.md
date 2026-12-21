@@ -35,7 +35,7 @@ Flat Swiss-grid minimalism. A light page, black type, heavy and thin rules, one 
 - Rules, not boxes: sections are separated by lines. No cards, borders around content, shadows, gradients or rounded corners
 - One accent colour, used sparingly. As a fill: the logo square, the square in front of each section label, the footer block. As a thin mark on the page: link underlines, list bullets, the `↗` arrows on `/links`. Body text is never set in it
 - A left rail: section labels sit in a fixed 200px column with the content beside them. The project and publication lists use a wider 280px column instead, for the image (`.media-rail`)
-- Pictures lead each entry. Every project and publication has an image, a short clip or, failing both, a line icon in a 3:2 frame on the left, on the list pages and (smaller) in the home page rows. Entries are not numbered; the year sits beside the title
+- Pictures lead each entry. Every project and publication has an image, a short clip or, failing both, a line icon in a 3:2 frame on the left, 280px wide on both the list pages and the home page rows. Entries are not numbered; the year sits beside the title
 - Almost no motion. The one entrance animation is the home hero, which unfolds like a sheet of paper on load (`Unfold`). Nothing else animates on load or on scroll. The looping clips in some image frames are content, not decoration: they play only while on screen and never under reduced motion
 - Photos are in colour. `.photo` only sets the square crop; there is no black-and-white filter and no `.photo-color` class any more
 
@@ -85,7 +85,7 @@ Sizes use `clamp()`, so the same markup works from phone to desktop.
 - `.shell`: the page container. 1200px max width, fluid gutter (`clamp(1.25rem, 4vw, 2.5rem)`)
 - `.rail` / `.rail-label` / `.rail-body`: the left-rail grid. 200px label column plus fluid body from 800px up, a single column below
 - `.media-rail`: the same grid with a 280px (`17.5rem`) image column, used by every entry on `/projects` and `/publications`. It reuses `.rail-label` and `.rail-body` for its two columns. Below 800px the image sits above the text, capped at 352px wide
-- `.thumb`: the 3:2 image frame (`Thumbnail`). `.thumb-sm` is the 96px version beside a home page row
+- `.thumb`: the 3:2 image frame (`Thumbnail`). `.thumb-row` is the same 280px frame beside a home page row (a fixed flex item). Below 1024px it sits above the row's text, capped at 352px: the home page's section labels leave too little room beside it sooner than on the list pages
 - Heavy rule (`border-t-2 border-ink`) between sections and list entries; hairline (`border-b border-line`) between rows inside a section
 - The header is not fixed. On narrow screens the page links wrap under the name; there is no hamburger menu
 
@@ -97,8 +97,8 @@ Sizes use `clamp()`, so the same markup works from phone to desktop.
 | `Section` | Rail section: label (with a small accent square) on the left, content on the right, heavy rule on top |
 | `Entry` | Full list entry: title with the year beside it, then body, tags, links. Pass a `Thumbnail` in its `media` slot and the entry uses `.media-rail`, image on the left. With no media (the blog) it keeps the 200px rail and sets the year there. `stacked` drops the left column for use inside a `Section` (`/ja`) |
 | `ProjectEntry`, `PublicationEntry` | Thin wrappers that map a project or publication onto `Entry`, filling its `media` slot with a `Thumbnail` (or the entry's icon). A stacked entry has no image. `ProjectEntry` turns `link`, `demo`, `code` and `paper` into "View page", "View demo", "View code" and "Read paper" |
-| `Row` | Compact row: title, year on the right, one line of description, hairline. An optional `media` slot puts a small `Thumbnail` to the left (the home page lists) |
-| `Thumbnail` | The image beside an entry, in a 3:2 frame. A click opens the image's `href`, or the full-size image. `fit: "contain"` (the default) fits a chart or diagram whole on `bg-sheet`; `fit: "cover"` crops a photo to fill. With a `video`, it plays that clip instead: silent, looping, only while in view and only when motion isn't reduced, with the image as its poster. With no image it shows the entry's `Icon` on `bg-wash`. `size="sm"` for home page rows |
+| `Row` | Compact row: title, year on the right, one line of description, hairline. An optional `media` slot puts a `Thumbnail` to the left, or above the text below 1024px (the home page lists) |
+| `Thumbnail` | The image beside an entry, in a 3:2 frame. A click opens the image's `href`, or the full-size image. `fit: "contain"` (the default) fits a chart or diagram whole on `bg-sheet`; `fit: "cover"` crops a photo to fill. With a `video`, it plays that clip instead: silent, looping, only while in view and only when motion isn't reduced, with the image as its poster. With no image it shows the entry's `Icon` on `bg-wash`. `size="row"` for home page rows |
 | `Icon` | A line icon from Lucide (lucide.dev, ISC licence), path data copied in, in the current text colour. The names are the `IconName` type in `src/data/media.ts` |
 | `BrandIcon` | A service logo for the `/links` rows: Simple Icons path data (simpleicons.org, CC0), copied in. LinkedIn has no Simple Icons logo, so it falls back to Lucide's briefcase. The names are `BrandIconName` in `src/data/profile.ts` |
 | `CareerEntry` | One job or degree with its bullet points |

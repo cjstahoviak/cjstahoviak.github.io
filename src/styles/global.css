@@ -237,14 +237,25 @@ html.dark {
   .thumb img {
     display: block;
   }
-  .thumb-sm {
-    width: 6rem;
+  @media (max-width: 49.99rem) {
+    .thumb {
+      max-width: 22rem;
+    }
+  }
+  /* A home page row's image: above the text, capped at 352px, until 1024px;
+     from there the list pages' 280px, beside the text. The home page's
+     section labels take 240px, so the row goes side by side later than the
+     list pages do. */
+  .thumb-row {
+    width: 100%;
+    max-width: 22rem;
     flex: none;
     align-self: flex-start;
   }
-  @media (max-width: 49.99rem) {
-    .thumb:not(.thumb-sm) {
-      max-width: 22rem;
+  @media (min-width: 64rem) {
+    .thumb-row {
+      width: 17.5rem;
+      max-width: none;
     }
   }
 }

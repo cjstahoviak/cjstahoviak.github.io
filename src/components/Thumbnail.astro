@@ -7,7 +7,8 @@
 // and the only thing shown under reduced motion or with scripts off.
 //
 // `size="lg"` is the left column of a list page (/projects, /publications);
-// `size="sm"` sits beside a row title on the home page.
+// `size="row"` is the same size beside a row on the home page, where it sits
+// in a flex row rather than a grid column.
 import { Image, getImage } from 'astro:assets';
 import Icon from './Icon.astro';
 import type { IconName, Thumbnail as ThumbnailData } from '../data/media';
@@ -16,13 +17,16 @@ interface Props {
   image?: ThumbnailData;
   /** Shown when there is no image. */
   icon: IconName;
-  size?: 'lg' | 'sm';
+  size?: 'lg' | 'row';
 }
 
 const { image, icon, size = 'lg' } = Astro.props;
 
-const widths = size === 'lg' ? [280, 560, 840] : [96, 192, 288];
-const sizes = size === 'lg' ? '(min-width: 50rem) 17.5rem, 100vw' : '6rem';
+const widths = [280, 560, 840];
+const sizes =
+  size === 'lg'
+    ? '(min-width: 50rem) 17.5rem, 100vw'
+    : '(min-width: 64rem) 17.5rem, 22rem';
 const href = image ? (image.href ?? image.src.src) : undefined;
 const external = href?.startsWith('http');
 const fitClass =
@@ -31,7 +35,7 @@ const poster =
   image?.video && (await getImage({ src: image.src, width: 600 })).src;
 ---
 
-<div class:list={['thumb', size === 'sm' && 'thumb-sm']}>
+<div class:list={['thumb', size === 'row' && 'thumb-row']}>
   {
     image ? (
       <a
@@ -64,7 +68,7 @@ const poster =
       </a>
     ) : (
       <div class="flex h-full items-center justify-center bg-wash text-muted">
-        <Icon name={icon} size={size === 'lg' ? 40 : 22} />
+        <Icon name={icon} size={40} />
       </div>
     )
   }

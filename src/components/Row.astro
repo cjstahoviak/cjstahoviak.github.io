@@ -3,8 +3,9 @@
 // optional line of description underneath, and a hairline below. Used for
 // the home page lists and the awards list.
 //
-// Pass a small image in the `media` slot (a <Thumbnail size="sm">) and it sits
-// to the left of the title and description (the home page lists).
+// Pass an image in the `media` slot (a <Thumbnail size="row">) and it sits to
+// the left of the title and description, or above them below 1024px (the home
+// page lists).
 interface Props {
   title: string;
   /** Year or date, right-aligned. */
@@ -30,7 +31,14 @@ const titleClass = {
 const external = href?.startsWith('http');
 ---
 
-<div class="mb-5.5 flex gap-4 border-b border-line pb-5.5 sm:gap-5">
+<div
+  class:list={[
+    'mb-5.5 flex border-b border-line pb-5.5',
+    Astro.slots.has('media')
+      ? 'flex-col gap-5 min-[64rem]:flex-row min-[64rem]:gap-8'
+      : 'gap-4 sm:gap-5',
+  ]}
+>
   {Astro.slots.has('media') && <slot name="media" />}
   <div class="min-w-0 flex-1">
     <div class="flex items-baseline justify-between gap-6">
